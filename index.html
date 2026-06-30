@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NHBank Design System</title>
+<link rel="stylesheet" as="style" crossorigin
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+:root{
+  --green:#1AA63C; --green-d:#0E8A2E; --green-soft:#E7F6EC;
+  --navy:#16294F; --navy-2:#22386A;
+  --ink:#121212; --ink-2:#343434; --ink-3:#505050; --ink-4:#767676; --ink-5:#909090;
+  --line:#EAECEF; --line-2:#E0E3E8;
+  --bg:#ffffff; --soft:#F6F7F9; --soft-2:#F0F2F5;
+  --card:#0B0C0E; --card-2:#15171B;
+  --red:#E5484D; --blue:#2A6FF0;
+  --sb-w:288px; --toc-w:220px; --header-h:60px;
+  --radius:14px;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.5;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ---------- Header ---------- */
+header{position:fixed;top:0;left:0;right:0;height:var(--header-h);z-index:100;
+  background:rgba(255,255,255,.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;
+  padding:0 22px;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:15px;color:var(--navy);background:none;border:none;cursor:pointer;font-family:inherit;padding:0}
+.mark{width:26px;height:26px;border-radius:7px;background:var(--green);
+  display:grid;place-items:center;flex:none}
+.mark svg{width:16px;height:16px}
+.brand .badge{font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--green-d);
+  background:var(--green-soft);padding:3px 7px;border-radius:6px}
+.h-spacer{flex:1}
+.h-link{font-size:13.5px;color:var(--ink-4);font-weight:500;padding:7px 10px;border-radius:8px;background:none;border:none;cursor:pointer;font-family:inherit}
+.h-link:hover{color:var(--ink);background:var(--soft)}
+.ver{font-size:12px;color:var(--ink-5);border:1px solid var(--line-2);
+  padding:4px 9px;border-radius:999px;font-weight:600}
+.menu-btn{display:none}
+
+/* ---------- Layout ---------- */
+.shell{display:flex;padding-top:var(--header-h)}
+nav.side{width:var(--sb-w);flex:none;position:fixed;top:var(--header-h);bottom:0;left:0;
+  overflow-y:auto;border-right:1px solid var(--line);padding:18px 14px 60px;background:var(--bg)}
+.search{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid transparent;
+  border-radius:10px;padding:9px 11px;margin:0 4px 14px}
+.search:focus-within{background:#fff;border-color:var(--line-2)}
+.search svg{width:15px;height:15px;color:var(--ink-5);flex:none}
+.search input{border:none;outline:none;background:none;font-size:13px;width:100%;color:var(--ink);font-family:inherit}
+.nav-group{margin-bottom:6px}
+.nav-top{display:flex;align-items:center;justify-content:space-between;width:100%;
+  padding:8px 12px;border-radius:9px;font-size:13px;font-weight:700;color:var(--navy)}
+.nav-top:hover{background:var(--soft)}
+.nav-top .idx{font-size:11px;color:var(--ink-5);font-weight:800;margin-right:9px;
+  width:16px;display:inline-block}
+.nav-top .label{flex:1;text-align:left}
+.nav-top .chev{width:14px;height:14px;color:var(--ink-5);transition:transform .2s}
+.nav-group.open .chev{transform:rotate(90deg)}
+.nav-items{display:none;padding:2px 0 6px 10px;margin-left:14px;border-left:1px solid var(--line)}
+.nav-group.open .nav-items{display:block}
+.nav-link{display:block;padding:7px 12px;font-size:13px;color:var(--ink-4);
+  border-radius:8px;font-weight:500;line-height:1.35;background:none;border:none;cursor:pointer;font-family:inherit;width:100%;text-align:left}
+.nav-link:hover{color:var(--ink);background:var(--soft)}
+.nav-link.active{color:var(--green-d);background:var(--green-soft);font-weight:700}
+.nav-sub{font-size:11px;font-weight:700;color:var(--ink-5);letter-spacing:.02em;
+  padding:9px 12px 4px;text-transform:uppercase}
+.soon{font-size:10px;color:var(--ink-5);background:var(--soft-2);
+  padding:2px 6px;border-radius:5px;font-weight:700;margin-left:6px}
+
+main{flex:1;min-width:0;margin-left:var(--sb-w)}
+.wrap{display:flex;gap:48px;max-width:1120px;margin:0 auto;padding:46px 40px 120px}
+.content{flex:1;min-width:0}
+aside.toc{width:var(--toc-w);flex:none;position:sticky;top:calc(var(--header-h) + 30px);
+  align-self:flex-start;max-height:calc(100vh - var(--header-h) - 60px);overflow:auto}
+.toc-h{font-size:11px;font-weight:800;color:var(--ink-5);letter-spacing:.05em;
+  text-transform:uppercase;margin-bottom:12px}
+.toc a,.toc .toc-link{display:block;font-size:12.5px;color:var(--ink-4);padding:5px 0 5px 12px;
+  border-left:2px solid var(--line);line-height:1.4;background:none;border-right:none;border-top:none;border-bottom:none;text-align:left;cursor:pointer;width:100%;font-family:inherit}
+.toc a:hover,.toc .toc-link:hover{color:var(--ink)}
+.toc a.active,.toc .toc-link.active{color:var(--green-d);border-left-color:var(--green);font-weight:600}
+
+/* ---------- Content typography ---------- */
+.page{display:none;animation:fade .25s ease}
+.page.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:12px;font-weight:700;color:var(--green-d);letter-spacing:.06em;
+  text-transform:uppercase;margin-bottom:10px}
+h1.title{font-size:40px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.12}
+.lead{font-size:16px;color:var(--ink-3);margin-top:14px;max-width:680px;line-height:1.6}
+h2{font-size:23px;font-weight:700;color:var(--navy);letter-spacing:-.02em;
+  margin:52px 0 4px;scroll-margin-top:90px}
+h2 + .sec-desc{font-size:14.5px;color:var(--ink-4);margin-bottom:18px}
+h3{font-size:16px;font-weight:700;color:var(--ink);margin:30px 0 10px}
+p{font-size:14.5px;color:var(--ink-3);line-height:1.65;margin:8px 0}
+.content ul{margin:10px 0 10px 2px;padding:0;list-style:none}
+.content ul li{font-size:14.5px;color:var(--ink-3);line-height:1.6;padding:5px 0 5px 18px;position:relative}
+.content ul li::before{content:"";position:absolute;left:2px;top:13px;width:5px;height:5px;
+  border-radius:50%;background:var(--green)}
+strong{color:var(--ink);font-weight:700}
+hr{border:none;border-top:1px solid var(--line);margin:46px 0}
+
+/* ---------- Components ---------- */
+.cards{display:grid;gap:16px;margin:22px 0}
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:#fff;transition:.16s}
+.card:hover{border-color:var(--line-2);box-shadow:0 6px 22px rgba(16,24,40,.06);transform:translateY(-2px)}
+.card .ic{width:34px;height:34px;border-radius:9px;background:var(--green-soft);
+  color:var(--green-d);display:grid;place-items:center;margin-bottom:14px}
+.card .ic svg{width:18px;height:18px}
+.card h4{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.card p{font-size:13px;color:var(--ink-4);margin:0;line-height:1.55}
+
+.dcard{background:var(--card);border-radius:18px;padding:26px;color:#fff;position:relative;overflow:hidden}
+.dcard .ic{background:rgba(255,255,255,.08);color:#fff}
+.dcard h4{color:#fff}
+.dcard p{color:rgba(255,255,255,.6)}
+.dcard .num{position:absolute;top:22px;right:24px;font-size:12px;font-weight:800;
+  color:rgba(255,255,255,.25);letter-spacing:.1em}
+
+/* do / dont */
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.dd{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dd-top{padding:10px 16px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;
+  border-bottom:1px solid var(--line)}
+.dd.do .dd-top{color:var(--green-d);background:var(--green-soft);border-bottom-color:#CDEBD5}
+.dd.dont .dd-top{color:var(--red);background:#FDECEC;border-bottom-color:#F7D4D4}
+.dd-top svg{width:15px;height:15px}
+.dd-body{padding:16px;font-size:13.5px;color:var(--ink-3);line-height:1.6}
+.dd-body .demo{background:var(--soft);border-radius:8px;padding:14px;margin-bottom:12px;font-size:13px;color:var(--ink-2)}
+.dd-body .demo.ng{border:1px solid #F2C9C9}
+.dd-body .demo.ok{border:1px solid #BFE6C9}
+
+/* tables */
+.tbl-wrap{margin:20px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{background:var(--soft);text-align:left;font-weight:700;color:var(--ink-2);
+  padding:12px 16px;font-size:12.5px;letter-spacing:.01em}
+tbody td{padding:12px 16px;border-top:1px solid var(--line);color:var(--ink-3);vertical-align:top;line-height:1.55}
+tbody td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+td .ng{color:var(--red)}
+td .ok{color:var(--green-d)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px}
+.tag.req{color:#B42318;background:#FEE4E2}
+.tag.opt{color:var(--ink-4);background:var(--soft-2)}
+
+/* swatches */
+.scale{display:flex;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:14px 0}
+.scale span{flex:1;height:54px;display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:6px;font-size:10px;font-weight:600;color:rgba(0,0,0,.45)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:18px 0}
+.sw{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sw .chip{height:64px}
+.sw .meta{padding:9px 11px}
+.sw .meta b{font-size:12.5px;display:block;color:var(--ink)}
+.sw .meta small{font-size:11px;color:var(--ink-5);font-family:var(--mono)}
+
+/* spec rows */
+.specs{display:grid;gap:0;margin:18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.spec{display:flex;align-items:center;gap:16px;padding:13px 18px;border-top:1px solid var(--line)}
+.spec:first-child{border-top:none}
+.spec .k{width:120px;font-weight:700;font-size:13px;color:var(--ink);flex:none}
+.spec .v{font-size:13px;color:var(--ink-3)}
+.spec .demoT{margin-left:auto;color:var(--ink)}
+
+/* code */
+pre{background:var(--card);color:#E7EAF0;border-radius:12px;padding:18px 20px;
+  font-family:var(--mono);font-size:12.5px;line-height:1.7;overflow:auto;margin:16px 0}
+pre .c{color:#7A8699}.pre .g{color:#7CD992}
+code{font-family:var(--mono);font-size:.88em;background:var(--soft-2);
+  padding:2px 6px;border-radius:5px;color:var(--ink-2)}
+
+/* radius demo */
+.radii{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+.radii div{width:74px;height:74px;background:var(--green-soft);border:1.5px solid var(--green);
+  display:grid;place-items:end center;padding-bottom:6px;font-size:10px;font-weight:700;color:var(--green-d)}
+
+/* spacing demo */
+.spacing{display:grid;gap:8px;margin:18px 0}
+.spc{display:flex;align-items:center;gap:14px;font-size:12.5px;color:var(--ink-3)}
+.spc b{width:96px;color:var(--ink);font-weight:600}
+.spc .bar{height:14px;background:linear-gradient(90deg,var(--green),#8AD79C);border-radius:3px}
+
+.note{background:var(--green-soft);border:1px solid #CDEBD5;border-radius:12px;
+  padding:14px 18px;font-size:13.5px;color:var(--ink-2);margin:18px 0;display:flex;gap:11px}
+.note svg{width:17px;height:17px;color:var(--green-d);flex:none;margin-top:2px}
+
+.pillbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pill{font-size:12.5px;font-weight:600;color:var(--ink-3);background:var(--soft);
+  border:1px solid var(--line);padding:6px 13px;border-radius:999px}
+
+.empty{border:1px dashed var(--line-2);border-radius:14px;padding:46px 30px;text-align:center;margin:24px 0}
+.empty .ic{width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--ink-5);
+  display:grid;place-items:center;margin:0 auto 14px}
+.empty h4{font-size:16px;color:var(--ink);margin-bottom:6px}
+.empty p{font-size:13.5px;color:var(--ink-4)}
+
+footer.pf{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--ink-5);line-height:1.7}
+
+/* hero (home) */
+.hero{background:linear-gradient(135deg,#1AA63C,#12922F);border-radius:22px;
+  padding:54px 46px;color:#fff;position:relative;overflow:hidden;margin-bottom:14px}
+.hero .sym{position:absolute;right:-30px;bottom:-70px;width:340px;height:340px;opacity:.12}
+.hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);
+  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.hero p{color:rgba(255,255,255,.86);font-size:15.5px;max-width:560px;margin-top:16px;line-height:1.6}
+
+@media(max-width:1100px){aside.toc{display:none}}
+@media(max-width:880px){
+  nav.side{transform:translateX(-100%);transition:transform .25s;z-index:90;box-shadow:0 0 40px rgba(0,0,0,.1)}
+  body.nav-open nav.side{transform:none}
+  main{margin-left:0}
+  .menu-btn{display:grid;place-items:center;width:34px;height:34px;border-radius:8px}
+  .menu-btn:hover{background:var(--soft)}
+  .wrap{padding:30px 22px 90px}
+  h1.title,.hero h1{font-size:30px}
+  .cards.c4,.cards.c3{grid-template-columns:1fr 1fr}
+  .dodont{grid-template-columns:1fr}
+}
+@media(max-width:560px){.cards.c4,.cards.c3,.cards.c2{grid-template-columns:1fr}}
+*:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <button class="menu-btn" id="menuBtn" aria-label="메뉴">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <button class="brand" data-go="home">
+    <span class="mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 4l7 8 7-8v6a7 7 0 11-14 0V4z" opacity=".95"/></svg></span>
+    NHBank Design System
+    <span class="badge">NDS</span>
+  </button>
+  <div class="h-spacer"></div>
+  <button class="h-link" data-go="foundations-color">Foundations</button>
+  <button class="h-link" data-go="contents-components">Components</button>
+  <span class="ver">v0.0.6 베타</span>
+</header>
+
+<div class="shell">
+  <!-- ===================== SIDEBAR ===================== -->
+  <nav class="side" id="side">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input id="navSearch" placeholder="검색" autocomplete="off" />
+    </div>
+    <div id="nav"></div>
+  </nav>
+
+  <!-- ===================== MAIN ===================== -->
+  <main>
+    <div class="wrap">
+      <div class="content" id="content"><!-- pages injected --></div>
+      <aside class="toc"><div class="toc-h">On this page</div><div id="toc"></div></aside>
+    </div>
+  </main>
+</div>
+
+<!-- big NH symbol for hero -->
+<svg style="display:none" id="nhSym" viewBox="0 0 200 200"><path fill="#fff" d="M40 30l60 70 60-70v50a60 60 0 11-120 0V30z"/><circle cx="100" cy="140" r="42" fill="#12922F"/></svg>
+
+<script>
+/* ============ NAVIGATION DATA ============ */
+const NAV=[
+ {idx:"1",label:"Brand",items:[
+   {t:"NDS 소개",id:"brand-intro"},
+   {t:"Principles",id:"brand-principles"},
+   {t:"UX Writing",id:"brand-uxwriting"},
+   {t:"App Icon",id:"brand-appicon"},
+ ]},
+ {idx:"2",label:"Foundations",items:[
+   {t:"Accessibility",id:"foundations-a11y"},
+   {t:"Color",id:"foundations-color"},
+   {t:"Typography",id:"foundations-type"},
+   {t:"Shape",id:"foundations-shape"},
+   {t:"Layout",id:"foundations-layout"},
+   {t:"Iconography",id:"foundations-icon"},
+   {t:"Checklist",id:"foundations-checklist"},
+   {t:"뒤로가기(Back) 정책",id:"foundations-back"},
+ ]},
+ {idx:"3",label:"Contents",items:[
+   {t:"Design Tokens",id:"contents-tokens"},
+   {t:"Naming conventions",id:"contents-naming"},
+   {t:"Components",id:"contents-components"},
+   {t:"Templates",id:"contents-templates"},
+   {t:"UI kits",id:"contents-uikits"},
+ ]},
+ {idx:"5",label:"Components",items:[
+   {t:"Accordion",id:"comp-accordion"},
+   {t:"Attached file",id:"comp-attachedfile"},
+   {t:"Badge",id:"comp-badge"},
+   {t:"Bottomsheet",id:"comp-bottomsheet"},
+   {t:"Bullet",id:"comp-bullet"},
+   {t:"Button",id:"comp-button"},
+   {t:"Calendar",id:"comp-calendar"},
+   {t:"Card",id:"comp-card"},
+   {t:"Check",id:"comp-check"},
+   {t:"Chip",id:"comp-chip"},
+   {t:"Controls",id:"comp-controls"},
+   {t:"Divider",id:"comp-divider"},
+   {t:"Empty",id:"comp-empty"},
+   {t:"Filter",id:"comp-filter"},
+   {t:"Indicator",id:"comp-indicator"},
+   {t:"Infobox",id:"comp-infobox"},
+   {t:"Input",id:"comp-input"},
+   {t:"Label",id:"comp-label"},
+   {t:"Link",id:"comp-link"},
+   {t:"List",id:"comp-list"},
+   {t:"Load data",id:"comp-loaddata"},
+   {t:"Navigation",id:"comp-navigation"},
+   {t:"Popover",id:"comp-popover"},
+   {t:"Popup",id:"comp-popup"},
+   {t:"Process",id:"comp-process"},
+   {t:"Radio",id:"comp-radio"},
+   {t:"Search",id:"comp-search"},
+   {t:"Select",id:"comp-select"},
+   {t:"Statusbar",id:"comp-statusbar"},
+   {t:"Switch",id:"comp-switch"},
+   {t:"Tab",id:"comp-tab"},
+   {t:"Table",id:"comp-table"},
+   {t:"Terms",id:"comp-terms"},
+   {t:"Text area",id:"comp-textarea"},
+   {t:"Toast",id:"comp-toast"},
+   {t:"Tooltip",id:"comp-tooltip"},
+ ]},
+ {idx:"4",label:"Resources",items:[
+   {sub:"Templates"},
+   {t:"비대면 실명인증",id:"res-kyc"},
+   {t:"약관동의",id:"res-terms"},
+   {t:"인증 요청",id:"res-auth"},
+   {t:"사용자 피드백",id:"res-feedback"},
+   {t:"투자성향분석",id:"res-invest"},
+   {t:"적합성 원칙",id:"res-suit"},
+   {t:"No Data",id:"res-nodata"},
+   {sub:"UI kits"},
+   {t:"올원뱅크 / 금융상품몰",id:"res-uikits"},
+ ]},
+];
+
+/* ============ ICONS ============ */
+const I={
+ lib:'<path d="M4 5h16v4H4zM4 11h16v8H4z"/>',
+ layer:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+ style:'<path d="M12 3l8 6-3 9H7L4 9z"/>',
+ doc:'<path d="M6 3h9l3 3v15H6z"/><path d="M14 3v4h4"/>',
+ a11y:'<circle cx="12" cy="5" r="2"/><path d="M5 8h14M12 8v6m0 0l-3 6m3-6l3 6"/>',
+ color:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="9" r="1.4"/><circle cx="15" cy="8" r="1.4"/><circle cx="16" cy="14" r="1.4"/>',
+ type:'<path d="M5 6h14M12 6v13M9 19h6"/>',
+ shape:'<path d="M12 3l8 6-3 10H7L4 9z"/>',
+ grid:'<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/>',
+ icon:'<path d="M5 19l14-14M9 5h10v10"/>',
+ check:'<path d="M9 11l3 3 8-8"/><path d="M21 12a9 9 0 11-6-8.5"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ token:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/>',
+ tag:'<path d="M3 11l9-9 9 9-9 9z"/><circle cx="14" cy="8" r="1.5"/>',
+ box:'<rect x="4" y="4" width="16" height="16" rx="3"/>',
+ tmpl:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/>',
+ kit:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/>',
+ spark:'<path d="M12 3v6m0 6v6M3 12h6m6 0h6"/>',
+ ok:'<path d="M5 12l5 5L20 7"/>',
+ no:'<path d="M6 6l12 12M18 6L6 18"/>',
+};
+const ico=(p,s=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+
+/* ============ PAGE CONTENT ============ */
+const P={};
+
+P["home"]=`
+<div class="hero">
+  <svg class="sym"><use href="#nhSym"/></svg>
+  <span class="badge">OFFICIAL · NH농협은행</span>
+  <h1>NHBank Design System</h1>
+  <p>일관된 디자인, 고객 중심의 원칙, 신뢰감 있는 UX Writing으로 NH농협은행의 정체성과 가치를 전달하는 디자인 시스템입니다.</p>
+</div>
+<div class="cards c4">
+  ${[["1","Brand","brand-intro","브랜드 정체성과 UX 원칙, UX Writing 가이드",I.layer],
+     ["2","Foundations","foundations-color","색상·타이포·레이아웃 등 기초 요소와 개념",I.shape],
+     ["3","Contents","contents-tokens","토큰·네이밍·컴포넌트로 구성되는 UI 요소",I.box],
+     ["4","Resources","res-kyc","템플릿과 UI kit 등 재사용 가능한 자원",I.kit]]
+   .map(c=>`<a class="card dcard" data-go="${c[2]}"><span class="num">0${c[0]}</span>
+     <span class="ic">${ico(c[4])}</span><h4>${c[1]}</h4><p>${c[3]}</p></a>`).join("")}
+</div>
+<div class="note">${ico(I.spark)}<div><strong>NDS는 각 항목에 대해 Brand를 제외하고 수정·변경이 가능합니다.</strong> 왼쪽 탐색에서 원하는 항목을 선택해 가이드라인을 확인하세요. Components는 별도 PDF 기준으로 채워집니다.</div></div>
+<footer class="pf">국내 1661-3000 / 1522-3000 · 해외 82-2-3704-1004 · 서울 중구 통일로 120 NH농협은행<br>COPYRIGHTS © 2025 BY NongHyup. ALL RIGHTS RESERVED.</footer>`;
+
+/* ---------- BRAND ---------- */
+P["brand-intro"]=`
+<div class="eyebrow">Brand</div>
+<h1 class="title">NDS 소개</h1>
+<p class="lead">일관된 사용자 경험(UX)과 브랜드 정체성을 유지하기 위해 설계된 가이드라인과 컴포넌트의 집합입니다.</p>
+<div class="cards c4">
+  ${[["Component library","재사용 가능한 컴포넌트를 중심으로 설계",I.lib],
+     ["Design principle & Templates","인지 부하를 줄이고 일관된 흐름 지원",I.layer],
+     ["Style guide","시각 요소를 정의해 브랜드 일관성 강화",I.style],
+     ["Documentation & Rules","명확한 규칙으로 효과적인 관리·개선",I.doc]]
+   .map(c=>`<div class="card"><span class="ic">${ico(c[2])}</span><h4>${c[0]}</h4><p>${c[1]}</p></div>`).join("")}
+</div>
+<h2 id="s1">Component library</h2>
+<p class="sec-desc">재사용 가능한 컴포넌트를 중심으로 설계합니다.</p>
+<p>버튼, 입력 필드, 팝업, 카드 등 다양한 UI 요소를 모듈화하여 여러 프로젝트에서 재사용할 수 있으며, 일관된 시각적 언어와 상호작용 방식을 제공합니다. 디자이너는 피그마의 컴포넌트·인스턴스·베리언츠로, 개발자는 클래스·변수를 라이브러리로 묶어 통합 관리합니다.</p>
+<pre><span class="c">/* 기본 버튼 정의 */</span>
+.button.-primary {
+  background-color: var(--color-bg-button-primary-default);
+  color: var(--color-text-button-primary-default);
+  border: none;
+}</pre>
+<h2 id="s2">Design principle & Templates</h2>
+<p class="sec-desc">인지 부하를 줄이고 일관된 흐름을 지원하는 데 중점을 둡니다.</p>
+<ul>
+<li>효율적인 정보 이용 · 즉각적인 피드백 · 일관된 사용자 경험의 3가지 원칙을 포함합니다.</li>
+<li>인터페이스 기본 요소를 템플릿으로 표준화해 디자인·개발 중복을 줄이고 일관성을 유지합니다.</li>
+<li>템플릿은 업데이트·유지보수가 용이해 새 기능 추가나 수정 시 빠르게 변경할 수 있습니다.</li>
+</ul>
+<h2 id="s3">Style guide</h2>
+<p class="sec-desc">시각적 요소를 정의하여 브랜드의 일관성과 전문성을 체계적으로 강화합니다.</p>
+<p>색상, 여백, 타이포그래피 등 기초 디자인 속성을 토큰화하여 공유하고, UI를 작은 단위로 나누어 다양한 상황에 쉽게 조합할 수 있도록 설계합니다.</p>
+<h2 id="s4">Documentation & Rules</h2>
+<p class="sec-desc">명확한 규칙으로 효과적인 관리와 개선을 가능하게 합니다.</p>
+<ul>
+<li>각 구성 요소는 독립적으로 설계되어 다른 요소에 영향을 주지 않습니다.</li>
+<li>버전 관리, 업데이트, 변경 요청 처리, 오류 관리, 신규 컴포넌트 도입 절차를 명확히 규정합니다.</li>
+</ul>`;
+
+P["brand-principles"]=`
+<div class="eyebrow">Brand</div>
+<h1 class="title">Principles</h1>
+<p class="lead">NH농협은행의 고객 경험 원칙을 기반으로, 전 채널에서 일관된 사용자 가치를 제공하는 공통 UX 원칙입니다.</p>
+<div class="cards c3">
+  ${[["Efficient information access","효율적인 정보 이용","가독성·접근성, 명확한 시각적 계층, 논리적 정보 구조"],
+     ["Immediate feedback","즉각적인 피드백","사용자 행동에 대한 즉각 반응과 가이드라인 제공"],
+     ["Consistent design","일관된 사용자 경험","사용자 경험 향상과 브랜드 정체성 강화"]]
+   .map(c=>`<div class="card"><h4>${c[0]}</h4><p style="color:var(--ink-3);margin:4px 0 8px;font-size:13px">${c[1]}</p><p>${c[2]}</p></div>`).join("")}
+</div>
+<h2 id="p1">Efficient Information Access</h2>
+<p class="sec-desc">효율적인 정보 이용을 지원합니다.</p>
+<ul>
+<li><strong>정보 전달의 가독성 및 접근성</strong> — 적절한 폰트 크기·간격·레이아웃과 명확한 레이블로 기능과 목적을 쉽게 전달합니다.</li>
+<li><strong>명확한 시각적 계층 구조</strong> — 정보 중요도에 따라 폰트·색상·배치를 활용해 중요한 정보를 우선 전달합니다.</li>
+<li><strong>논리적인 정보 구조</strong> — 정보와 기능을 위계에 따라 배치해 효율적으로 탐색할 수 있게 합니다.</li>
+</ul>
+<h2 id="p2">Immediate Feedback</h2>
+<p class="sec-desc">즉각적이고 유용한 피드백을 제공합니다.</p>
+<ul>
+<li>기능 선택 시 즉시 시각적 반응을 제공해 진행 상황을 인지하게 합니다.</li>
+<li>데이터 입력 중 실시간 유효성 검사를 실행합니다.</li>
+<li>오류 발생 시 즉시 수정할 수 있도록 구체적인 피드백을 제공합니다.</li>
+</ul>
+<h2 id="p3">Consistent Design Language</h2>
+<p class="sec-desc">사용자에게 일관된 디자인 경험을 보장합니다.</p>
+<ul>
+<li>일관된 색상 팔레트로 시각적 정체성을 유지하고, 색상으로도 기능·상태를 인식하게 합니다.</li>
+<li>텍스트의 폰트·크기·스타일을 정보 중요도에 따라 일관되게 제공합니다.</li>
+<li>예측 가능하고 안정적인 디자인 언어로 학습 곡선과 혼란을 줄입니다.</li>
+</ul>`;
+
+P["brand-uxwriting"]=`
+<div class="eyebrow">Brand · UIUX support</div>
+<h1 class="title">UX Writing</h1>
+<p class="lead">디지털 환경에서 고객과의 소통을 강화하고, 사용자 경험 글쓰기를 통해 긍정적인 브랜드 이미지를 구축합니다.</p>
+
+<h2 id="u1">UX Writing 기본 원칙</h2>
+<div class="cards c4">
+  ${[["일관되게","표기와 표현을 일관되게"],["명확하게","어려운 단어 없이 명확하게"],
+     ["간결하게","필요 없는 표현은 지우고 간결하게"],["고객 관점에서","고객에게 중요한 정보를 먼저"]]
+   .map(c=>`<div class="card"><h4>${c[0]}</h4><p>${c[1]}</p></div>`).join("")}
+</div>
+
+<h2 id="u2">목소리와 말투 (Voice & Tone)</h2>
+<p class="sec-desc">목소리는 서비스의 성격을, 말투는 태도를 표현합니다.</p>
+<p><strong>NH농협은행의 목소리</strong>는 <em>공식적인 · 대중적인 · 친근한</em> 톤으로, 어떤 상황에서도 일관되게 유지됩니다. <strong>말투</strong>는 상황에 따라 달라지며 높임말이 기본입니다.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:140px">말투</th><th>사용 상황</th><th style="width:46%">예시</th></tr></thead>
+<tbody>
+<tr><td>하십시오체</td><td>상품/서비스 안내, 공지·유의사항, 양해 요청, 감사 인사</td><td>입출금이 자유로운 예금입니다.<br>시스템 오류로 잠시 후 이용해 주시기 바랍니다.</td></tr>
+<tr><td>해요체</td><td>행동 요구, 질문, 마케팅 (‘-하세요’보다 ‘-해 주세요’)</td><td>우편물 받을 곳을 선택해 주세요.<br>비밀번호를 변경하시겠어요?</td></tr>
+</tbody></table></div>
+
+<h2 id="u3">표기 형식 · 일관되게</h2>
+<p class="sec-desc">모든 텍스트는 브랜드의 음성과 톤을 준수하며, 일관된 표기로 작성합니다.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:90px">항목</th><th>이렇게 쓰지 마세요</th><th>이렇게 쓰세요</th></tr></thead>
+<tbody>
+<tr><td>날짜</td><td class="ng">2023-01-25 · 23/01/25</td><td class="ok">2025.01.24 · 2023년 5월 6일</td></tr>
+<tr><td>기간</td><td class="ng">2023.01.01-2022.12.31</td><td class="ok">2023.01.01 ~ 2022.12.31</td></tr>
+<tr><td>요일</td><td class="ng">월, 토, 일 · 2023.01.23 월요일</td><td class="ok">월요일 · 2023.01.23(월)</td></tr>
+<tr><td>시간</td><td class="ng">오전 09시 오후 18시</td><td class="ok">09:00 ~ 18:00</td></tr>
+<tr><td>금액(원화)</td><td class="ng">10000 원 · 500 만원</td><td class="ok">1,000원 · 500만원</td></tr>
+<tr><td>금액(외화)</td><td class="ng">$ 500 · 500불</td><td class="ok">USD 500 · USD 50(미국 달러)</td></tr>
+<tr><td>퍼센트</td><td class="ng">2 %~5%</td><td class="ok">2 ~ 5%</td></tr>
+<tr><td>전화번호</td><td class="ng">1661-3000로 · 010 1234 5678</td><td class="ok">NH농협은행 고객센터(1661-3000) · 010-1234-5678</td></tr>
+</tbody></table></div>
+
+<h2 id="u4">명확하게</h2>
+<p class="sec-desc">난해·복잡·모호한 표현을 배제하고, 쉬운 우리말로 순화합니다.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:90px">분류</th><th>이렇게 쓰지 마세요</th><th>이렇게 쓰세요</th></tr></thead>
+<tbody>
+<tr><td>한자어</td><td class="ng">내방 · 익일 · 지참</td><td class="ok">방문 · 다음 날 · 가지고</td></tr>
+<tr><td>영어</td><td class="ng">e-mail · IRP · Password</td><td class="ok">이메일 · 개인형 퇴직연금(IRP) · 비밀번호</td></tr>
+<tr><td>외래어</td><td class="ng">네비게이션 · 컨텐츠 · 타겟</td><td class="ok">내비게이션 · 콘텐츠 · 타깃</td></tr>
+<tr><td>지시대명사</td><td class="ng">자세한 내용은 여기를 참고해 주세요</td><td class="ok">자세한 내용은 공지사항을 확인해 주세요</td></tr>
+</tbody></table></div>
+
+<h2 id="u5">간결하게</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:110px">분류</th><th>이렇게 쓰지 마세요</th><th>이렇게 쓰세요</th></tr></thead>
+<tbody>
+<tr><td>군더더기</td><td class="ng">정상적으로 변경되었습니다.</td><td class="ok">변경되었습니다.</td></tr>
+<tr><td>번역 투</td><td class="ng">본인인증을 통해 · 기존 고객의 경우</td><td class="ok">휴대폰 본인인증으로 · 기존 고객은</td></tr>
+<tr><td>높임말</td><td class="ng">투자하시고자 하는 자금의 …되십니까?</td><td class="ok">투자하려는 자금의 투자 가능기간을 알려주세요</td></tr>
+</tbody></table></div>
+
+<h2 id="u6">고객 관점에서</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:110px">분류</th><th>이렇게 쓰지 마세요</th><th>이렇게 쓰세요</th></tr></thead>
+<tbody>
+<tr><td>제공자 중심</td><td class="ng">통보 바랍니다.</td><td class="ok">알려 주시기 바랍니다.</td></tr>
+<tr><td>피동 표현</td><td class="ng">최대 10개의 계좌가 보여 집니다.</td><td class="ok">최대 10개 계좌를 볼 수 있습니다.</td></tr>
+<tr><td>부정 표현</td><td class="ng">송금이 불가합니다.</td><td class="ok">예금주명으로만 송금할 수 있습니다.</td></tr>
+<tr><td>사과 표현</td><td class="ng">죄송합니다. 빠르게 복구하도록 할게요!</td><td class="ok">잠시 서비스를 이용할 수 없습니다. 빠르게 복구하도록 하겠습니다.</td></tr>
+</tbody></table></div>`;
+
+P["brand-appicon"]=`
+<div class="eyebrow">Brand</div>
+<h1 class="title">App Icon</h1>
+<p class="lead">애플리케이션을 대표하는 핵심 비주얼 요소로, 브랜드 아이덴티티와 일관성을 유지합니다.</p>
+<h2 id="a1">Overview</h2>
+<ul>
+<li>앱의 첫인상을 결정짓는 요소로, 브랜드 아이덴티티를 반영해 표현합니다.</li>
+<li>작은 크기에서도 흐릿해지지 않도록 세부 정보를 최소화하고 주요 특징을 강조합니다.</li>
+<li>여러 플랫폼에서 비슷한 이미지·색상 팔레트를 사용하되, 각 플랫폼 스타일로 렌더링합니다.</li>
+</ul>
+<div class="dodont">
+  <div class="dd do"><div class="dd-top">${ico(I.ok)} Do</div><div class="dd-body">앱의 브랜드 색상·로고·스타일을 아이콘에 반영해 일관된 정체성을 유지합니다.</div></div>
+  <div class="dd dont"><div class="dd-top">${ico(I.no)} Don't</div><div class="dd-body">반투명 배경이나 불필요한 텍스트를 사용하면 가독성을 저해하므로 사용하지 않습니다.</div></div>
+</div>
+<h2 id="a2">iOS App icon sizes</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Size</th><th>Scale</th><th>File</th></tr></thead>
+<tbody>
+<tr><td>40×40</td><td>@2x</td><td>Icon-20@2x.png</td></tr>
+<tr><td>120×120</td><td>@2x</td><td>Icon-60@2x.png</td></tr>
+<tr><td>180×180</td><td>@3x</td><td>Icon-60@3x.png</td></tr>
+<tr><td>1024×1024</td><td>App Store</td><td>Allonebank_1024.png</td></tr>
+</tbody></table></div>
+<h2 id="a3">Android App icon sizes</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Dpi</th><th>Size</th><th>Name</th></tr></thead>
+<tbody>
+<tr><td>mdpi</td><td>48×48</td><td>allone_launcher_48.png</td></tr>
+<tr><td>xhdpi (2x)</td><td>96×96</td><td>allone_launcher_96.png</td></tr>
+<tr><td>xxxhdpi (4x)</td><td>192×192</td><td>allone_launcher_192.png</td></tr>
+<tr><td>Play Store</td><td>512×512</td><td>allone_launcher_512.png</td></tr>
+</tbody></table></div>`;
+
+/* ---------- FOUNDATIONS ---------- */
+P["foundations-a11y"]=`
+<div class="eyebrow">Foundations</div>
+<h1 class="title">Accessibility</h1>
+<p class="lead">신체적·환경적 조건과 상관없이 모든 사용자가 정보를 원활히 이용할 수 있도록 보장하는 법적 의무 사항입니다.</p>
+<div class="pillbar">
+  <span class="pill">인지할 수 있는</span><span class="pill">운용 가능한</span>
+  <span class="pill">이해하기 쉬운</span><span class="pill">견고함</span>
+</div>
+<h2 id="x1">인지할 수 있는 (Perceivable)</h2>
+<ul>
+<li><strong>색과 무관한 인식</strong> — 의미·상황 전달 시 색상만 쓰지 않고 텍스트·아이콘·형태를 함께 활용합니다.</li>
+<li><strong>색상 대비</strong> — 큰 텍스트 AA 3:1 / AAA 4.5:1, 작은 텍스트 AA 4.5:1 / AAA 7:1을 충족합니다.</li>
+<li><strong>대체 텍스트</strong> — 아이콘 버튼 등 시각 텍스트가 없는 경우 접근성 레이블로 작업을 설명합니다.</li>
+</ul>
+<div class="dodont">
+  <div class="dd do"><div class="dd-top">${ico(I.ok)} Do</div><div class="dd-body">텍스트 필드의 오류 상태는 색상에 의존하지 않고도 인식 가능해야 합니다.</div></div>
+  <div class="dd dont"><div class="dd-top">${ico(I.no)} Don't</div><div class="dd-body">오류 상태를 색상으로만 표현하지 않습니다.</div></div>
+</div>
+<h2 id="x2">운용 가능한 (Operable)</h2>
+<ul>
+<li><strong>초점 이동</strong> — 좌측 상단에서 우측 하단으로 논리적으로 이동하며, 실행 단위로 그룹화합니다.</li>
+<li><strong>터치 영역</strong> — 모든 컨트롤은 최소 9.0mm 이상(48×48dp 이상)으로 제공합니다.</li>
+<li><strong>충분한 시간 제공</strong> — 시간 제한이 필요하면 연장·취소 등 보완 방법을 제공합니다.</li>
+</ul>
+<h2 id="x3">이해하기 쉬운 (Understandable)</h2>
+<ul>
+<li>기본 언어를 명시하고, 입력 필드에 올바른 레이블과 안내를 제공합니다.</li>
+<li>반복되는 입력은 자동 입력·선택이 가능하게 하고, 입력 오류를 정정할 수 있게 합니다.</li>
+<li>초당 3~50회 깜빡이는 콘텐츠는 광과민성 발작 예방을 위해 제공하지 않습니다.</li>
+</ul>
+<h2 id="x4">견고함 (Robust)</h2>
+<p>표준에 맞는 마크업과 유효성 검사로 다양한 기기·보조기술에서 일관되게 작동하도록 구현하고, 적응형 설계로 다양한 해상도에서 레이아웃이 깨지지 않게 합니다.</p>`;
+
+P["foundations-color"]=`
+<div class="eyebrow">Foundations</div>
+<h1 class="title">Color</h1>
+<p class="lead">색상은 NH농협은행의 아이덴티티와 시각적 스타일을 형성하며, 감정적 반응을 유도하는 핵심 커뮤니케이션 요소입니다.</p>
+<h2 id="c1">Structure</h2>
+<p class="sec-desc">Primitive Color → Semantic Color 2단계 구조로 관리합니다.</p>
+<ul>
+<li><strong>Primitive Color</strong> — Semantic 색상을 만들기 위한 기초 색상(Black/White/Green/Blue 등)과 Product 색상.</li>
+<li><strong>Semantic Color</strong> — 역할에 따라 Text / Border / Background / Icon color로 구분해 적용.</li>
+</ul>
+<h2 id="c2">Color Roles</h2>
+<div class="cards c3">
+  <div class="card"><div class="chipdot" style="width:30px;height:30px;border-radius:8px;background:var(--green);margin-bottom:12px"></div><h4>Point Color</h4><p>브랜드 아이덴티티 · Green 500</p></div>
+  <div class="card"><div style="width:30px;height:30px;border-radius:8px;background:#2A6FF0;margin-bottom:12px"></div><h4>Positive Color</h4><p>성공·완료·진행 · Blue 500</p></div>
+  <div class="card"><div style="width:30px;height:30px;border-radius:8px;background:#E5484D;margin-bottom:12px"></div><h4>Negative Color</h4><p>경고·오류·실패 · Red 300</p></div>
+</div>
+<h2 id="c3">Grayscale</h2>
+<p class="sec-desc">가장 밝은 색을 50, 가장 어두운 색을 900으로 구성하며 주요 색상은 500입니다.</p>
+<div class="scale">
+  ${["#FFFFFF","#F6F6F6","#EAEAEA","#D6D6D6","#B0B0B0","#909090","#767676","#505050","#343434","#121212"]
+    .map((c,i)=>`<span style="background:${c};${i>6?'color:rgba(255,255,255,.7)':''}">${i==0?'50':(i*100)}</span>`).join("")}
+</div>
+<h2 id="c4">Base color palette</h2>
+<div class="swatches">
+  ${[["Green","#1AA63C"],["Red","#E5484D"],["Orange","#F2851F"],["Yellow","#F5C518"],
+     ["Sky Blue","#36BFFA"],["Blue","#2A6FF0"],["Navy","#16294F"],["Cobalt","#3A4FB8"],["Purple","#7B5BD6"],["Gray","#767676"]]
+    .map(s=>`<div class="sw"><div class="chip" style="background:${s[1]}"></div><div class="meta"><b>${s[0]} 500</b><small>${s[1]}</small></div></div>`).join("")}
+</div>
+<h2 id="c5">Dark Mode</h2>
+<p>어두운 배경과 높은 대비로 구성해 눈의 피로를 줄이고 배터리 수명을 연장합니다. 주요 요소·강조 색상은 시각적 포커스를 위해 선명하게 구현합니다. (예: font-1 → Gray 900 / Dark에서 Gray 50)</p>
+<div class="dodont">
+  <div class="dd do"><div class="dd-top">${ico(I.ok)} Do</div><div class="dd-body">하나의 요소에는 무채색을 제외하고 하나의 색상만 적용합니다.</div></div>
+  <div class="dd dont"><div class="dd-top">${ico(I.no)} Don't</div><div class="dd-body">Primitive와 Semantic 색상의 구성 요소를 혼합해 사용하지 않습니다.</div></div>
+</div>`;
+
+P["foundations-type"]=`
+<div class="eyebrow">Foundations</div>
+<h1 class="title">Typography</h1>
+<p class="lead">서체 사용 원칙을 통해 정보 전달과 일관된 사용자 경험을 제공하고, 텍스트의 중요도를 시각적으로 표현합니다.</p>
+<h2 id="t1">Typeface — Pretendard</h2>
+<div class="card" style="text-align:center;padding:40px"><div style="font-size:34px;font-weight:700;color:var(--navy);letter-spacing:-.02em">Pretendard 프리텐다드 0123!@#$</div><p style="margin-top:14px">SemiBold · Medium · Regular</p></div>
+<p>국문·영문·숫자·특수문자를 포함하며, 모든 텍스트에 Pretendard를 사용해 일관성과 가독성을 유지합니다.</p>
+<h2 id="t2">Font Scale & Line height</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Scale</th><th>Size/Line</th><th>Weight</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td>H1</td><td>26/38</td><td>SemiBold/Medium</td><td>서비스 소개 타이틀</td></tr>
+<tr><td>H2</td><td>22/32</td><td>SemiBold/Medium</td><td>상품 소개·프로세스 타이틀</td></tr>
+<tr><td>H3</td><td>20/28</td><td>SemiBold/Medium</td><td>팝업 페이지 타이틀</td></tr>
+<tr><td>H4</td><td>18/26</td><td>SemiBold/Medium</td><td>약관·테이블 타이틀</td></tr>
+<tr><td>H5</td><td>16/24</td><td>SemiBold/Medium</td><td>콘텐츠 내부 서브 타이틀</td></tr>
+<tr><td>Body1</td><td>16/24</td><td>Medium/Regular</td><td>강조 및 기본 폰트</td></tr>
+<tr><td>Body2</td><td>15/24</td><td>Medium/Regular</td><td>콘텐츠 내부 문구·약관</td></tr>
+<tr><td>Body3</td><td>14/22</td><td>Medium/Regular</td><td>툴팁·안내 문구</td></tr>
+<tr><td>Caption1</td><td>13/20</td><td>Medium/Regular</td><td>카드·리스트 주요정보</td></tr>
+<tr><td>Caption3</td><td>10/15</td><td>Medium/Regular</td><td>데이터형 목록</td></tr>
+</tbody></table></div>
+<h2 id="t3">Hierarchy</h2>
+<ul>
+<li><strong>High emphasis</strong> — Header·Title(H)은 가장 중요도 높은 페이지 타이틀에 사용.</li>
+<li><strong>Medium emphasis</strong> — Body·Table은 기본 텍스트로 Size·Weight에 따라 적용.</li>
+<li><strong>Low emphasis</strong> — 가장 낮은 주목도의 보조 정보에 적용.</li>
+</ul>
+<div class="dodont">
+  <div class="dd do"><div class="dd-top">${ico(I.ok)} Do</div><div class="dd-body">적절한 줄 높이(약 1.5배)를 설정해 가독성을 높입니다.</div></div>
+  <div class="dd dont"><div class="dd-top">${ico(I.no)} Don't</div><div class="dd-body">줄 높이를 폰트 사이즈와 동일하게 사용하지 않습니다.</div></div>
+</div>`;
+
+P["foundations-shape"]=`
+<div class="eyebrow">Foundations</div>
+<h1 class="title">Shape</h1>
+<p class="lead">UI의 형태를 정의해 시각적 일관성과 브랜드 아이덴티티를 나타내는 요소입니다.</p>
+<h2 id="sh1">Radius</h2>
+<p class="sec-desc">7가지 Radius 값으로 구성되며, 각 컴포넌트 크기에 맞춰 사용합니다.</p>
+<div class="radii">
+  ${[0,4,8,10,12,14,16].map(r=>`<div style="border-radius:${r}px">${r}px</div>`).join("")}
+</div>
+<p>피그마에서는 변수(Variables)로 Unit0~Unit16을 적용하며, 원형(Circle)은 Unit999로 표기합니다.</p>
+<h2 id="sh2">Border</h2>
+<p>컴포넌트 경계를 정의하는 스타일 요소로, 일관된 두께(1px·2px)와 스타일을 사용합니다. 사용자 인터랙션에 따라 경계선 색상·두께를 변경해 상태 변화를 전달할 수 있습니다.</p>
+<div style="display:flex;gap:16px;margin-top:14px">
+  <div style="width:120px;height:60px;border:1px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-size:12px;color:var(--ink-3)">1px</div>
+  <div style="width:120px;height:60px;border:2px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-size:12px;color:var(--ink-3)">2px</div>
+</div>`;
+
+P["foundations-layout"]=`
+<div class="eyebrow">Foundations</div>
+<h1 class="title">Layout</h1>
+<p class="lead">NH농협은행의 그리드 시스템을 기반으로 콘텐츠를 배치하고 일관된 화면 구성을 만드는 시각적 배열입니다.</p>
+<h2 id="l1">Layout grid</h2>
+<p>컬럼(Column), 거터(Gutters), 마진(Margins)으로 구성됩니다. 해상도 360에서는 <strong>4개의 Column</strong>이 적합하며, Gutter는 <strong>4px의 배수</strong>로 설정해 일관된 간격을 유지합니다.</p>
+<h2 id="l2">Spacing</h2>
+<p class="sec-desc">8px(8-Point grid)의 배수를 기본으로 사용하고, 4px 배수는 세밀한 조정 시 적용합니다.</p>
+<div class="spacing">
+  ${[2,4,8,12,16,20,24,32,40,64,80].map(s=>`<div class="spc"><b>Spacing ${s}</b><span class="bar" style="width:${Math.min(s*3,300)}px"></span><span>${s}px</span></div>`).join("")}
+</div>
+<div class="dodont">
+  <div class="dd do"><div class="dd-top">${ico(I.ok)} Do</div><div class="dd-body">구성 요소는 그리드에 정의된 표준 너비에 따릅니다.</div></div>
+  <div class="dd dont"><div class="dd-top">${ico(I.no)} Don't</div><div class="dd-body">사용자가 간격을 임의로 지정하지 않습니다.</div></div>
+</div>`;
+
+P["foundations-icon"]=`
+<div class="eyebrow">Foundations</div>
+<h1 class="title">Iconography</h1>
+<p class="lead">간단한 동작과 기능을 직관적인 형태로 효율적으로 전달하는 시각적 언어입니다.</p>
+<h2 id="i1">Grid & Keyline</h2>
+<ul>
+<li>아이콘은 24×24px을 기본 사이즈로 제작하며, 사방 2px Padding · 20×20px Drawing area를 적용합니다.</li>
+<li>원·사각형 같은 기본 도형(Keyline)으로 제작해 동일한 시각적 무게를 갖도록 합니다.</li>
+</ul>
+<h2 id="i2">Icon size</h2>
+<div class="pillbar">${[36,34,32,30,24,16,12].map(s=>`<span class="pill">${s}px${s==24?' · 기본':''}</span>`).join("")}</div>
+<h2 id="i3">Stroke & Type</h2>
+<ul>
+<li><strong>Stroke</strong> — 색상·모서리는 1.5px과 Round 처리로 시각적 효과를 위해 적용합니다.</li>
+<li><strong>Icon type</strong> — 라인 타입(Line)과 필 타입(Fill) 두 유형을 작업·요소에 맞게 적용합니다.</li>
+</ul>
+<div class="dodont">
+  <div class="dd do"><div class="dd-top">${ico(I.ok)} Do</div><div class="dd-body">하나의 요소에는 하나의 Type만 적용합니다. 명확한 의미 전달을 위해 필요한 요소에 사용합니다.</div></div>
+  <div class="dd dont"><div class="dd-top">${ico(I.no)} Don't</div><div class="dd-body">한 아이콘에 Line과 Fill을 혼용하거나, 불필요한 아이콘을 남용하지 않습니다.</div></div>
+</div>`;
+
+P["foundations-checklist"]=`
+<div class="eyebrow">Foundations</div>
+<h1 class="title">Checklist</h1>
+<p class="lead">NDS를 효과적으로 구축·관리·활용하기 위한 점검 항목으로, 일관성·사용성·확장성을 보장하는 관리 지침입니다.</p>
+<div class="pillbar"><span class="pill">NDS</span><span class="pill">접근성</span><span class="pill">구성요소</span><span class="pill">리소스</span></div>
+<h2 id="cl1">디자인 원칙</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:140px">구분</th><th>체크 항목</th><th style="width:90px">필수/권고</th></tr></thead>
+<tbody>
+<tr><td>Brand</td><td>브랜드 아이덴티티와 일관성을 유지하고 있는가?</td><td><span class="tag req">필수</span></td></tr>
+<tr><td>효율성</td><td>동일 기능 요소는 동일한 컴포넌트를 사용하고 있는가?</td><td><span class="tag req">필수</span></td></tr>
+<tr><td>가독성</td><td>글자 크기·줄 간격·색상 대비가 가독성을 높이는가?</td><td><span class="tag req">필수</span></td></tr>
+<tr><td>접근성</td><td>4가지 접근성 원칙 기준을 맞게 적용했는가?</td><td><span class="tag req">필수</span></td></tr>
+<tr><td>피드백</td><td>오류 발생 시 명확한 오류 메시지를 표시하는가?</td><td><span class="tag req">필수</span></td></tr>
+<tr><td>일관성</td><td>색상·타이포·아이콘이 일관되게 사용되었는가?</td><td><span class="tag req">필수</span></td></tr>
+</tbody></table></div>
+<h2 id="cl2">디자인 사양 · UX Writing</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:140px">구분</th><th>체크 항목</th><th style="width:90px">필수/권고</th></tr></thead>
+<tbody>
+<tr><td>색상</td><td>라이트·다크 모드 컬러 팔레트 기준을 준수하는가?</td><td><span class="tag req">필수</span></td></tr>
+<tr><td>타이포</td><td>계층 구조에 맞는 글꼴 스타일을 적용했는가?</td><td><span class="tag req">필수</span></td></tr>
+<tr><td>아이콘</td><td>아이콘 버튼 사용 시 기준에 맞는 터치 영역을 제공했는가?</td><td><span class="tag req">필수</span></td></tr>
+<tr><td>레이아웃</td><td>그리드 시스템에 맞는 4개 Columns를 사용했는가?</td><td><span class="tag req">필수</span></td></tr>
+<tr><td>단어</td><td>고객이 이해하기 쉬운 용어를 일관되게 사용했는가?</td><td><span class="tag req">필수</span></td></tr>
+<tr><td>문장</td><td>불필요한 표현·번역 투가 없는가?</td><td><span class="tag req">필수</span></td></tr>
+</tbody></table></div>`;
+
+P["foundations-back"]=`
+<div class="eyebrow">Foundations</div>
+<h1 class="title">뒤로가기(Back) 정책</h1>
+<p class="lead">서비스 내에서 보안성과 사용자 경험을 고려해 이전 화면으로 이동하거나 종료할 수 있도록 하는 네비게이션 기능입니다.</p>
+<h2 id="b1">기본 원칙</h2>
+<ul>
+<li>모듈화 서비스를 포함하여 <strong>히스토리 뒤로가기(History Back)</strong>를 기본 원칙으로 합니다.</li>
+<li>안드로이드 시스템 뒤로가기 버튼도 동일 정책을 따르되, 일부 서비스(프로세스 완료·앱뷰 등)는 별도로 정의합니다.</li>
+<li>직전 화면의 입력·조회·선택사항을 유지합니다. (약관동의·보안키패드·인증 데이터 제외)</li>
+</ul>
+<h2 id="b2">히스토리 제외</h2>
+<ul>
+<li>모든 팝업(Alert 포함), 툴팁 등 화면 내 별도 창.</li>
+<li>키패드(금액·숫자·문자), 보안키패드.</li>
+<li>새 브라우저, 외부연계, 가입/연결 프로세스 종료.</li>
+</ul>
+<h2 id="b3">프로세스 완료 · 탭 · 에러</h2>
+<ul>
+<li><strong>프로세스 완료</strong> — 완료 화면에서는 Back 버튼 미제공. 시스템 Back 시 서브메인 또는 홈으로 이동.</li>
+<li><strong>탭 이동</strong> — 개별 페이지로 구성된 탭은 직전 탭으로, 한 페이지 내 탭은 히스토리에서 제외.</li>
+<li><strong>에러/로그인</strong> — 에러·로그인 화면에서는 Back 버튼 미제공. 시스템 Back 시 홈 또는 종료 화면으로 이동.</li>
+</ul>`;
+
+/* ---------- CONTENTS ---------- */
+P["contents-tokens"]=`
+<div class="eyebrow">Contents</div>
+<h1 class="title">Design Tokens</h1>
+<p class="lead">색상·여백·타이포그래피 등 디자인 결정을 변수로 추상화하여 디자인과 코드에서 동일한 값을 공유합니다.</p>
+<h2 id="dt1">코드 사용법</h2>
+<pre><span class="c">/* Semantic token */</span>
+.button.-primary {
+  background: var(--color-bg-button-primary-default);
+  color: var(--color-text-button-primary-default);
+  border-radius: var(--radius-unit14);
+}</pre>
+<h2 id="dt2">라이브러리</h2>
+<p>컴포넌트의 클래스·변수를 라이브러리로 묶어 통합 관리하고, 필요에 따라 쉽게 수정할 수 있도록 구성합니다.</p>`;
+
+P["contents-naming"]=`
+<div class="eyebrow">Contents</div>
+<h1 class="title">Naming conventions</h1>
+<p class="lead">색상·컴포넌트·토큰의 일관된 이름 규칙으로 디자이너와 개발자가 같은 언어를 사용하도록 합니다.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>구분</th><th>패턴</th><th>예시</th></tr></thead>
+<tbody>
+<tr><td>Color</td><td>color/{role}/{name}</td><td>color/text/font-1</td></tr>
+<tr><td>Background</td><td>color/bg/{component}/{state}</td><td>color/bg/button-primary-default</td></tr>
+<tr><td>Radius</td><td>radius/unit{n}</td><td>radius/unit14</td></tr>
+<tr><td>Spacing</td><td>spacing/{n}</td><td>spacing/16</td></tr>
+</tbody></table></div>`;
+
+P["contents-components"]=`
+<div class="eyebrow">Contents</div>
+<h1 class="title">Components</h1>
+<p class="lead">사용자 인터페이스를 구성하는 개별 요소로, 재사용성과 관리 용이성을 고려해 설계된 36종의 컴포넌트입니다.</p>
+<h2 id="cp1">컴포넌트 목록</h2>
+<div class="cards c4">
+${[["Accordion","comp-accordion","여러 정보를 수직으로 쌓아 펼치거나 숨김"],
+   ["Attached file","comp-attachedfile","파일 업로드 UI"],
+   ["Badge","comp-badge","알림 개수·상태 시각적 표시"],
+   ["Bottomsheet","comp-bottomsheet","화면 하단 옵션·정보 제공"],
+   ["Bullet","comp-bullet","목록 타이포그래피 기호"],
+   ["Button","comp-button","기능 실행 유도 버튼"],
+   ["Calendar","comp-calendar","날짜 선택 입력"],
+   ["Card","comp-card","정보·작업 모듈화 블록"],
+   ["Check","comp-check","다중 선택 체크박스"],
+   ["Chip","comp-chip","콘텐츠 선택·필터링"],
+   ["Controls","comp-controls","숫자 증가·감소 조절"],
+   ["Divider","comp-divider","콘텐츠 그룹 구분선"],
+   ["Empty","comp-empty","데이터 없음 표시"],
+   ["Filter","comp-filter","검색 조건 설정"],
+   ["Indicator","comp-indicator","진행 상태·위치 표시"],
+   ["Infobox","comp-infobox","부가 정보·주의사항 전달"],
+   ["Input","comp-input","텍스트·숫자 입력 필드"],
+   ["Label","comp-label","항목 상태·속성 표시"],
+   ["Link","comp-link","정보 보조·이동 링크"],
+   ["List","comp-list","그룹화 항목 목록"],
+   ["Load data","comp-loaddata","읽기 전용 데이터 표시"],
+   ["Navigation","comp-navigation","상단·하단 내비게이션"],
+   ["Popover","comp-popover","텍스트 기반 안내 메시지"],
+   ["Popup","comp-popup","작업 결정 대화 상자"],
+   ["Process","comp-process","진행 단계 시각화"],
+   ["Radio","comp-radio","단일 선택 라디오"],
+   ["Search","comp-search","키워드 검색 필드"],
+   ["Select","comp-select","드롭다운 선택 필드"],
+   ["Statusbar","comp-statusbar","디바이스 상태 표시줄"],
+   ["Switch","comp-switch","즉시 전환 토글"],
+   ["Tab","comp-tab","같은 계층 다중 탭"],
+   ["Table","comp-table","행·열 데이터 구조"],
+   ["Terms","comp-terms","약관 동의 목록"],
+   ["Text area","comp-textarea","멀티라인 텍스트 입력"],
+   ["Toast","comp-toast","즉각적 결과 피드백"],
+   ["Tooltip","comp-tooltip","요소 선택 시 설명"],
+  ].map(c=>`<a class="card" data-go="${c[1]}"><h4>${c[0]}</h4><p>${c[2]}</p></a>`).join("")}
+</div>`;
+
+P["contents-templates"]=`
+<div class="eyebrow">Contents</div>
+<h1 class="title">Templates</h1>
+<p class="lead">특정 목적·기능을 수행하도록 미리 디자인된 레이아웃이나 페이지 구조를 제공하는 자원입니다.</p>
+<div class="cards c3">
+  ${[["비대면 실명인증","res-kyc"],["약관동의","res-terms"],["인증 요청","res-auth"],
+     ["사용자 피드백","res-feedback"],["투자성향분석","res-invest"],["적합성 원칙","res-suit"],["No Data","res-nodata"]]
+   .map(c=>`<a class="card" data-go="${c[1]}"><h4>${c[0]}</h4><p>가이드 보기 →</p></a>`).join("")}
+</div>`;
+
+P["contents-uikits"]=`
+<div class="eyebrow">Contents</div>
+<h1 class="title">UI kits</h1>
+<p class="lead">다양한 사용자 인터페이스 요소를 포함한 디자인 자원의 모음입니다.</p>
+<div class="cards c2">
+  <a class="card dcard" data-go="res-uikits"><span class="ic">${ico(I.kit)}</span><h4>올원뱅크 UI kit</h4><p>올원뱅크 서비스용 컴포넌트·스타일 모음</p></a>
+  <a class="card dcard" data-go="res-uikits"><span class="ic">${ico(I.kit)}</span><h4>금융상품몰 UI kit</h4><p>금융상품몰 서비스용 컴포넌트·스타일 모음</p></a>
+</div>`;
+
+/* ---------- RESOURCES (Templates) ---------- */
+const tmpl=(eyebrow,title,lead,sections)=>`
+<div class="eyebrow">${eyebrow}</div>
+<h1 class="title">${title}</h1>
+<p class="lead">${lead}</p>
+${sections}`;
+
+P["res-kyc"]=tmpl("Resources · Template","비대면 실명인증",
+  "고객의 신원 확인과 보안을 위해 사용되는 절차로, 다양한 인증 방식을 제공합니다.",`
+<h2 id="k1">Overview</h2>
+<ul>
+<li>비대면 금융 서비스·계좌 개설 등 금융 거래에서 필수적으로 사용됩니다.</li>
+<li>신분증 인증과 계좌 인증 방식을 통해 본인 확인을 진행합니다.</li>
+<li>인증 프로세스는 가이드라인에 따라 순차적으로 제공됩니다.</li>
+</ul>
+<h2 id="k2">신분증 인증</h2>
+<ul>
+<li><strong>Step 1</strong> — 라디오 버튼으로 인증 방식 선택(주민등록증/운전면허증, 모바일 신분증, 여권).</li>
+<li><strong>Step 2</strong> — OCR 모듈 팝업으로 자동 촬영. 시간 초과 시 팝업이 닫히며 에러 메시지 호출.</li>
+<li><strong>Step 3</strong> — 촬영 정보 확인 후 [확인]을 선택하면 진위 여부를 진행.</li>
+</ul>
+<h2 id="k3">계좌 인증 · 1원 송금</h2>
+<ul>
+<li>NH농협 계좌가 Default, 없는 경우 다른금융 계좌 탭을 Default로 제공.</li>
+<li>비밀번호를 잊은 경우 1원 송금으로 확인. 입금자명 6자리를 마스킹 없이 입력.</li>
+<li>1원 송금은 5회까지 가능하며, 인증 노출 시간은 5분으로 카운팅.</li>
+</ul>`);
+
+P["res-terms"]=tmpl("Resources · Template","약관동의",
+  "서비스 진행을 위한 개인정보 등 다양한 약관에 대한 동의를 받고 진행합니다.",`
+<h2 id="tm1">Overview</h2>
+<ul>
+<li>필수와 선택 항목을 구분하여 확인사항을 명확하게 제공합니다.</li>
+<li>사용자 경험을 고려해 항목을 선택된 Default 값으로 제공할 수 있습니다.</li>
+</ul>
+<h2 id="tm2">인터랙션 Type</h2>
+<ul>
+<li><strong>Type 1</strong> — 상위 약관 동의 시 하위 영역이 자동으로 접힘. 스크롤이 필요해 아래 약관 확인이 어려운 화면에 적용.</li>
+<li><strong>Type 2</strong> — 상위 약관 동의 시 하위 영역 유지. 모든 약관이 스크롤 없이 한 화면에 노출되는 경우 적용.</li>
+</ul>
+<h2 id="tm3">약관동의 팝업</h2>
+<ul>
+<li>개별 약관 PDF를 노출하며, 내용이 길면 [스크롤 내리기 1/N], 마지막은 [확인] 버튼.</li>
+<li>전체 동의 시 하위 항목이 모두 체크되고 아코디언 영역이 접힘 처리됩니다.</li>
+</ul>`);
+
+P["res-auth"]=tmpl("Resources · Template","인증 요청",
+  "사용자 서비스를 제공하기 위한 다양한 인증 수단을 요청합니다.",`
+<h2 id="au1">Overview</h2>
+<ul>
+<li>서비스 제공을 위해 로그인 인증서를 요청합니다.</li>
+<li>인증 수단 선택 시 해당 인증서가 설치되지 않은 경우 설치 페이지로 이동합니다.</li>
+</ul>
+<h2 id="au2">인증서 목록</h2>
+<div class="pillbar"><span class="pill">네이버인증서</span><span class="pill">PASS인증서</span><span class="pill">카카오인증서</span><span class="pill">토스인증서</span><span class="pill">NH모바일인증서</span><span class="pill">공동인증서</span></div>
+<h2 id="au3">인증서 요청 팝업</h2>
+<ul>
+<li><strong>공동인증서</strong> — 저장된 목록 노출, 없으면 [발급/재발급] 버튼 제공. 선택 시 보안 키패드 노출.</li>
+<li><strong>다른 기관 인증서</strong> — 해당 앱에서 인증 요청. 요청이 오지 않을 경우 안내 문구를 인포박스로 노출.</li>
+</ul>`);
+
+P["res-feedback"]=tmpl("Resources · Template","사용자 피드백",
+  "작업의 성공·안내 확인·오류 발생 메시지를 통해 사용자에게 즉각적인 피드백을 제공합니다.",`
+<h2 id="f1">Type</h2>
+<div class="cards c3">
+  <div class="card"><div class="ic">${ico(I.ok)}</div><h4>서비스 완료</h4><p>작업을 성공적으로 완료했을 때 결과를 확인시켜 줍니다.</p></div>
+  <div class="card"><div class="ic">${ico(I.spark)}</div><h4>안내 확인</h4><p>수행한 작업의 상태·진행 상황을 안내합니다.</p></div>
+  <div class="card"><div class="ic" style="background:#FDECEC;color:var(--red)">${ico(I.no)}</div><h4>불가 오류</h4><p>작업이 불가능할 때 문제 해결 방법을 안내합니다.</p></div>
+</div>
+<h2 id="f2">작성 원칙</h2>
+<ul>
+<li>타이틀은 ‘-해요’체로 표기하고, 가이드 문구가 있으면 하단에 노출합니다.</li>
+<li>완료·확인·오류를 직관적인 아이콘·일러스트(APNG)로 시각화해 전달합니다.</li>
+<li>오류 화면은 사과 표현을 남용하지 않고 문제 해결책(오류코드·문의처)을 제시합니다.</li>
+</ul>`);
+
+P["res-invest"]=tmpl("Resources · Template","투자성향분석",
+  "사용자의 이해도를 높이고 금융 상품 가입을 효과적으로 유도하기 위한 금융 서비스의 필수 절차입니다.",`
+<h2 id="iv1">Overview</h2>
+<ul>
+<li>고객의 재무 상황·투자 목표·위험 감내 수준에 맞는 상품을 추천하기 위한 내용을 제공합니다.</li>
+<li>‘1 Page 1 Task’ 원칙에 따라 하나의 질문이 끝나면 다음 질문을 제공합니다.</li>
+</ul>
+<h2 id="iv2">인터랙션</h2>
+<ul>
+<li><strong>Step 1</strong> — 안내와 함께 첫 문항 표시, 선택 완료 시 자동으로 다음 문항 포커스 이동.</li>
+<li><strong>Step 2</strong> — 총 10개 문항을 순차 진행. 다중 선택은 [다음] 버튼으로 이동.</li>
+<li><strong>Step 3</strong> — 모든 문항 선택 내역을 한 화면에서 확인·수정.</li>
+<li><strong>Step 4</strong> — 결과를 차트로 시각화. 결과 확인·재분석 버튼 제공.</li>
+</ul>
+<h2 id="iv3">분석 결과 유형</h2>
+<div class="pillbar"><span class="pill">안정형</span><span class="pill">안정추구형</span><span class="pill">위험중립형</span><span class="pill">적극투자형</span><span class="pill">공격투자형</span></div>`);
+
+P["res-suit"]=tmpl("Resources · Template","적합성 원칙",
+  "고객의 재무 상태·위험 수용 능력·필요성을 종합 평가하여 적합한 상품을 제공하기 위한 금융소비자 보호 원칙입니다.",`
+<h2 id="su1">Overview</h2>
+<ul>
+<li>대출·보험 상품 판매 시 「금융소비자 보호에 관한 법률」에 따라 제공해야 합니다.</li>
+<li>‘1 Page 1 Task’ 원칙에 따라 하나의 질문이 끝나면 다음 질문을 제공합니다.</li>
+</ul>
+<h2 id="su2">평가 항목</h2>
+<ul>
+<li>하나의 항목을 선택하면 다음 항목으로 이동합니다. (대출 목적 → 자산규모 → 금액 → 연 소득 → 고정지출 비율 → 연체 여부)</li>
+<li>타이틀은 ‘-해요’체로 표기하고 바텀시트로 선택지를 제공합니다.</li>
+</ul>
+<h2 id="su3">정보 입력</h2>
+<ul>
+<li>입력 필드와 키패드를 제공하고, [확인] 선택 시 정보를 저장 후 다음 항목으로 이동합니다.</li>
+<li>심사 결과 부적합 시 사유(예: 연체)를 안내하며, 적합성 심사는 1일 1회 진행합니다.</li>
+</ul>`);
+
+P["res-nodata"]=tmpl("Resources · Template","No Data",
+  "데이터가 없을 경우 사용자에게 보여주는 시각적·기능적 요소를 의미합니다.",`
+<h2 id="nd1">Overview</h2>
+<ul>
+<li>직관적인 아이콘·일러스트로 데이터가 없음을 시각적으로 전달합니다.</li>
+<li>데이터가 없는 이유를 간결히 설명하거나 필요한 조치를 안내합니다.</li>
+<li>데이터 추가·다른 작업을 위한 버튼이나 링크를 제공합니다.</li>
+</ul>
+<h2 id="nd2">상황별 사용</h2>
+<ul>
+<li><strong>조회 및 검색 결과 없음</strong> — 조건에 맞는 데이터가 없을 때. 재검색 방법을 안내.</li>
+<li><strong>서비스 데이터 없음</strong> — 초기 상태에서 데이터를 추가하지 않은 경우. 추가 동작 유도.</li>
+</ul>
+<h2 id="nd3">아이콘 사용</h2>
+<ul>
+<li><strong>A형</strong> — 기본 형태. 주요 컴포넌트 하단이나 콘텐츠 중간에 사용.</li>
+<li><strong>B형</strong> — 헤더·타이틀 하단에 데이터가 없는 경우 사용.</li>
+</ul>`);
+
+P["res-uikits"]=`
+<div class="eyebrow">Resources · UI kits</div>
+<h1 class="title">UI kits</h1>
+<p class="lead">재사용 가능하고, 각 컴포넌트가 통합된 스타일과 규격을 유지하도록 설계된 디자인 자원 모음입니다.</p>
+<div class="cards c2">
+  <div class="card dcard"><span class="ic">${ico(I.kit)}</span><h4>올원뱅크 UI kit ↗</h4><p>올원뱅크 서비스의 UI 요소를 포함한 디자인 자원</p></div>
+  <div class="card dcard"><span class="ic">${ico(I.kit)}</span><h4>금융상품몰 UI kit ↗</h4><p>금융상품몰 서비스의 UI 요소를 포함한 디자인 자원</p></div>
+</div>
+<h2 id="uk1">Checklist</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:160px">구분</th><th>체크 항목</th><th style="width:90px">필수/권고</th></tr></thead>
+<tbody>
+<tr><td>일관성</td><td>모든 컴포넌트가 일관된 디자인·타이포 스타일을 따르는가?</td><td><span class="tag req">필수</span></td></tr>
+<tr><td>재사용성</td><td>다른 프로젝트에서도 쉽게 사용될 수 있는가?</td><td><span class="tag req">필수</span></td></tr>
+<tr><td>접근성</td><td>모든 컴포넌트가 WCAG 기준을 충족하는가?</td><td><span class="tag req">필수</span></td></tr>
+<tr><td>버전 관리</td><td>변경·개선 사항이 명확하게 기록되어 있는가?</td><td><span class="tag req">필수</span></td></tr>
+</tbody></table></div>`;
+
+/* ============ COMPONENT PAGES ============ */
+const compTmpl=(id,title,lead,types,states,desc)=>{
+  const typeHtml=types?`<h2 id="${id}-t">Types</h2><p class="sec-desc">사용 목적에 따라 다양한 유형을 제공합니다.</p><div class="pillbar">${types.map(t=>`<span class="pill">${t}</span>`).join("")}</div>`:"";
+  const stateHtml=states?`<h2 id="${id}-s">States</h2><p class="sec-desc">컴포넌트의 상호작용 상태에 따라 시각적으로 구분됩니다.</p><div class="pillbar">${states.map(s=>`<span class="pill">${s}</span>`).join("")}</div>`:"";
+  const usageHtml=desc?`<h2 id="${id}-u">Usage</h2>${desc}`:"";
+  return `<div class="eyebrow">Components</div><h1 class="title">${title}</h1><p class="lead">${lead}</p><h2 id="${id}-o">Overview</h2>${typeHtml}${stateHtml}${usageHtml}`;
+};
+
+/* ── demo box helper ── */
+const demoBox=(label,html)=>`<div style="border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0">
+  <div style="background:var(--soft);padding:6px 14px;font-size:11px;font-weight:700;color:var(--ink-5);letter-spacing:.04em;border-bottom:1px solid var(--line)">${label}</div>
+  <div style="padding:24px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start">${html}</div></div>`;
+
+/* ── Accordion ── */
+P["comp-accordion"]=compTmpl("ac","Accordion",
+  "여러 정보를 수직으로 쌓아두고, 세부 정보를 펼치거나 숨길 수 있습니다.",
+  ["notice","box/text","graybox/basic","line","box/list","graybox/list"],null,
+  `<ul>
+  <li>정보를 단계적으로 제공해야 할 때 사용합니다.</li>
+  <li>기본적으로 하나의 항목만 펼칠 수 있는 단독 전개 방식(Single Expand)과 여러 항목을 동시에 펼칠 수 있는 방식을 모두 지원합니다.</li>
+  <li><strong>notice</strong> — ① 아이콘과 함께 알아두세요 형태로 사용.</li>
+  <li><strong>box/text</strong> — 타이틀 클릭 시 텍스트 내용이 펼쳐지는 기본 형태.</li>
+  <li><strong>graybox/basic</strong> — 배경색이 있는 박스 내 아코디언.</li>
+  <li><strong>line</strong> — 구분선 기반의 심플한 아코디언.</li>
+  <li><strong>box/list &amp; graybox/list</strong> — 항목 목록을 포함하는 확장형 아코디언.</li>
+  </ul>`
+)+demoBox("Accordion · notice",`
+  <div style="width:100%;max-width:340px;font-size:14px">
+    <div style="border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+      <span style="display:flex;align-items:center;gap:8px"><span style="color:var(--ink-5);font-size:16px">ℹ</span>알아두세요</span>
+      <span style="color:var(--ink-5)">∨</span>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:10px;margin-top:6px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:var(--soft)">
+      <span style="display:flex;align-items:center;gap:8px"><span style="color:var(--ink-5);font-size:16px">ℹ</span>알아두세요</span>
+      <span style="color:var(--ink-5)">∧</span>
+    </div>
+  </div>
+`)+demoBox("Accordion · box/text",`
+  <div style="width:100%;max-width:340px;font-size:14px">
+    <div style="border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;cursor:pointer">
+      <span>타이틀</span><span style="color:var(--ink-5)">∨</span>
+    </div>
+    <div style="border:1px solid var(--green);border-radius:10px;margin-top:6px">
+      <div style="padding:14px 16px;display:flex;justify-content:space-between;cursor:pointer">
+        <span style="font-weight:600">타이틀</span><span style="color:var(--green)">∧</span>
+      </div>
+      <div style="padding:0 16px 14px;font-size:13px;color:var(--ink-4)">내용을 입력해 주세요.</div>
+    </div>
+  </div>
+`);
+
+/* ── Attached file ── */
+P["comp-attachedfile"]=compTmpl("af","Attached file",
+  "사용자가 로컬 시스템에서 파일을 선택하여 업로드할 수 있는 유형입니다.",
+  ["thumbnail","list"],null,
+  `<ul>
+  <li><strong>thumbnail</strong> — 이미지 파일을 썸네일 격자 형태로 표시. 업로드 버튼과 미리보기가 함께 제공됩니다.</li>
+  <li><strong>list</strong> — 파일명을 목록 형태로 표시. 파일명 옆 X 버튼으로 개별 삭제 가능.</li>
+  <li>최대 업로드 파일 수를 숫자(0/0)로 표시합니다.</li>
+  </ul>`
+)+demoBox("Attached file · list",`
+  <div style="width:100%;max-width:300px">
+    <div style="border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:6px">
+      <span style="color:var(--ink-3)">파일명.jpg</span>
+      <button style="width:20px;height:20px;border-radius:50%;background:var(--soft-2);border:none;cursor:pointer;font-size:12px;color:var(--ink-5)">✕</button>
+    </div>
+    <div style="border:1px dashed var(--line-2);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px">
+      <span style="color:var(--ink-5)">파일명</span>
+      <button style="width:20px;height:20px;border-radius:50%;background:var(--soft-2);border:none;cursor:pointer;font-size:12px;color:var(--ink-5)">✕</button>
+    </div>
+  </div>
+`);
+
+/* ── Badge ── */
+P["comp-badge"]=compTmpl("bd","Badge",
+  "특정 항목이나 서비스의 알림 개수나 상태를 시각적으로 표시합니다.",
+  ["new"],null,
+  `<ul>
+  <li>아이콘이나 메뉴 위에 오버레이되어 알림 수를 나타냅니다.</li>
+  <li><strong>new</strong> — 빨간 점 형태로 새로운 알림이 있음을 표시.</li>
+  <li>숫자가 없는 점 형태(dot)와 숫자를 포함한 형태(count)로 구분됩니다.</li>
+  </ul>`
+)+demoBox("Badge · new",`
+  <div style="position:relative;display:inline-block">
+    <div style="width:40px;height:40px;border-radius:10px;background:var(--soft-2);display:flex;align-items:center;justify-content:center;font-size:20px">🔔</div>
+    <span style="position:absolute;top:-4px;right:-4px;width:10px;height:10px;background:var(--red);border-radius:50%;border:2px solid white"></span>
+  </div>
+  <div style="position:relative;display:inline-block;margin-left:20px">
+    <div style="width:40px;height:40px;border-radius:10px;background:var(--soft-2);display:flex;align-items:center;justify-content:center;font-size:20px">📬</div>
+    <span style="position:absolute;top:-6px;right:-8px;background:var(--red);border-radius:999px;font-size:10px;font-weight:700;color:white;padding:1px 5px;border:2px solid white">3</span>
+  </div>
+`);
+
+/* ── Bottomsheet ── */
+P["comp-bottomsheet"]=compTmpl("bs","Bottomsheet",
+  "화면 하단에 고정되어 관련된 옵션이나 정보를 제공하며, 사용자가 현재 화면과 상호작용을 계속할 수 있도록 돕습니다.",
+  ["basic/with-header","basic/none-header","list/single","list/multi","list/currency","finance/bank","finance/stock","account/nh","account/other","keypad/basic","keypad/point","keypad/price","picker/wheel","picker/calendar"],null,
+  `<ul>
+  <li>화면 아래에서 올라오는 패널로, 현재 컨텍스트를 유지하며 추가 정보·옵션을 제공합니다.</li>
+  <li><strong>basic</strong> — 타이틀·텍스트와 확인 버튼으로 구성된 기본 형태.</li>
+  <li><strong>list</strong> — 단일 선택/다중 선택/통화 선택 목록 제공.</li>
+  <li><strong>finance</strong> — 금융기관(은행/증권사) 선택을 위한 탭 형태 목록.</li>
+  <li><strong>account</strong> — NH농협 계좌와 다른 금융 계좌 선택.</li>
+  <li><strong>keypad</strong> — 포인트·금액·기본 숫자 입력 키패드.</li>
+  <li><strong>picker</strong> — 휠·캘린더 방식의 날짜·시간 선택기.</li>
+  </ul>`
+)+demoBox("Bottomsheet · basic/with-header",`
+  <div style="width:100%;max-width:320px;border:1px solid var(--line);border-radius:16px 16px 0 0;padding:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <span style="font-weight:700;font-size:16px">타이틀</span>
+      <button style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--ink-5)">✕</button>
+    </div>
+    <p style="font-size:14px;color:var(--ink-4);margin-bottom:20px">텍스트를 입력해 주세요.</p>
+    <button style="width:100%;padding:14px;background:var(--green);color:white;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer">확인</button>
+  </div>
+`)+demoBox("Bottomsheet · list/single",`
+  <div style="width:100%;max-width:320px;border:1px solid var(--line);border-radius:16px 16px 0 0;padding:20px">
+    <div style="font-weight:700;font-size:16px;margin-bottom:16px">타이틀</div>
+    ${["항목1","항목2","항목3","항목4"].map((t,i)=>`<div style="padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;align-items:center;gap:10px;cursor:pointer"><span style="width:18px;height:18px;border-radius:50%;border:1.5px solid ${i===1?"var(--green)":"var(--line-2)"};display:flex;align-items:center;justify-content:center">${i===1?`<span style="width:10px;height:10px;border-radius:50%;background:var(--green);display:block"></span>`:""}</span>${t}</div>`).join("")}
+  </div>
+`);
+
+/* ── Bullet ── */
+P["comp-bullet"]=compTmpl("bu","Bullet",
+  "목록의 항목을 소개하는데 사용되는 타이포그래피 기호입니다.",
+  ["body","caption","notice"],null,
+  `<ul>
+  <li><strong>body</strong> — 본문 크기(14px)에서 사용. 1depth/2depth 들여쓰기 지원.</li>
+  <li><strong>caption</strong> — 캡션 크기(12px)에서 사용.</li>
+  <li><strong>notice</strong> — 알아두세요 영역에서 사용. 불릿 색상이 구분됨.</li>
+  <li>1depth는 • (점), 2depth는 - (하이픈) 기호를 사용합니다.</li>
+  </ul>`
+)+demoBox("Bullet · body",`
+  <ul style="list-style:none;font-size:14px;color:var(--ink-3)">
+    <li style="padding:4px 0 4px 16px;position:relative"><span style="position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--green);border-radius:50%;display:block"></span>페이지 1depth 목록 내용 입니다.</li>
+    <li style="padding:4px 0 4px 28px;position:relative;color:var(--ink-4)"><span style="position:absolute;left:12px;top:12px;font-size:10px;color:var(--ink-5)">-</span>페이지 2depth 목록 내용 입니다.</li>
+  </ul>
+  <ul style="list-style:none;font-size:12px;color:var(--ink-4);margin-top:8px">
+    <li style="padding:3px 0 3px 16px;position:relative"><span style="position:absolute;left:0;top:9px;width:4px;height:4px;background:var(--ink-5);border-radius:50%;display:block"></span>캡션 1depth 목록 내용 입니다.</li>
+  </ul>
+`);
+
+/* ── Button ── */
+P["comp-button"]=compTmpl("btn","Button",
+  "콘텐츠 또는 하단 영역에 배치되어 사용자가 기능을 실행하거나 작업을 선택하도록 유도합니다.",
+  ["basic/primary","basic/secondary","basic/tertiary","cta/cta","text/icon","text/link","icon/icon"],
+  ["default","pressed","disabled"],
+  `<ul>
+  <li><strong>primary</strong> — 가장 중요한 액션. 초록색 배경.</li>
+  <li><strong>secondary</strong> — 보조 액션. 초록색 테두리.</li>
+  <li><strong>tertiary</strong> — 옵션 액션. 회색 테두리 또는 텍스트.</li>
+  <li><strong>cta</strong> — 화면 하단 고정 영역에 배치되는 Call-to-Action 버튼.</li>
+  <li>사이즈 — lg / md / rg / sm / xs</li>
+  <li>cta는 full / popup / 5:5 / 3:7 비율 분할을 지원합니다.</li>
+  </ul>`
+)+demoBox("Button · basic/primary",`
+  <button style="background:var(--green);color:white;border:none;border-radius:10px;padding:12px 22px;font-size:14px;font-weight:700;cursor:pointer">버튼명</button>
+  <button style="background:var(--green-d);color:white;border:none;border-radius:10px;padding:12px 22px;font-size:14px;font-weight:700;cursor:pointer">버튼명</button>
+  <button style="background:var(--soft-2);color:var(--ink-5);border:none;border-radius:10px;padding:12px 22px;font-size:14px;font-weight:700;cursor:not-allowed">버튼명</button>
+`)+demoBox("Button · basic/secondary",`
+  <button style="background:white;color:var(--green-d);border:1.5px solid var(--green);border-radius:10px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer">버튼명</button>
+  <button style="background:var(--green-soft);color:var(--green-d);border:1.5px solid var(--green);border-radius:10px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer">버튼명</button>
+  <button style="background:var(--soft);color:var(--ink-5);border:1.5px solid var(--line-2);border-radius:10px;padding:11px 22px;font-size:14px;font-weight:700;cursor:not-allowed">버튼명</button>
+`)+demoBox("Button · cta (full)",`
+  <button style="width:100%;max-width:360px;background:var(--green);color:white;border:none;border-radius:12px;padding:16px;font-size:16px;font-weight:700;cursor:pointer">버튼명</button>
+`)+demoBox("Button · cta (5:5)",`
+  <div style="display:flex;gap:8px;width:100%;max-width:360px">
+    <button style="flex:1;background:var(--soft-2);color:var(--ink-3);border:none;border-radius:12px;padding:15px;font-size:15px;font-weight:700;cursor:pointer">버튼명</button>
+    <button style="flex:1;background:var(--green);color:white;border:none;border-radius:12px;padding:15px;font-size:15px;font-weight:700;cursor:pointer">버튼명</button>
+  </div>
+`);
+
+/* ── Calendar ── */
+P["comp-calendar"]=compTmpl("cal","Calendar",
+  "여러 개의 날짜 항목 중 하나의 옵션을 선택하는 경우 사용합니다.",
+  ["day","period"],
+  ["Inactive","Filled","Error","Readonly","Disabled"],
+  `<ul>
+  <li><strong>day</strong> — 단일 날짜 선택.</li>
+  <li><strong>period</strong> — 시작일~종료일 기간 선택. 두 개의 날짜 필드 제공.</li>
+  <li>달력 아이콘을 탭하면 바텀시트의 캘린더 피커가 열립니다.</li>
+  <li>Error 상태에서는 오류 메시지가 빨간색으로 표시됩니다.</li>
+  </ul>`
+)+demoBox("Calendar · day / period",`
+  <div style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+    <div>
+      <div style="font-size:12px;color:var(--ink-4);margin-bottom:4px">레이블</div>
+      <div style="border:1.5px solid var(--green);border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;min-width:220px">
+        <span style="color:var(--ink)">2024.01.01</span>
+        <span style="color:var(--ink-5)">📅</span>
+      </div>
+      <div style="font-size:11px;color:var(--ink-5);margin-top:4px">안내 문구 입력</div>
+    </div>
+    <div>
+      <div style="font-size:12px;color:var(--ink-4);margin-bottom:4px">레이블</div>
+      <div style="border:1.5px solid var(--line-2);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:8px;min-width:280px">
+        <span>2024.01.01</span>
+        <span style="color:var(--ink-5)">📅</span>
+        <span style="color:var(--ink-5)">~</span>
+        <span>2024.03.01</span>
+        <span style="color:var(--ink-5)">📅</span>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:12px;color:var(--ink-4);margin-bottom:4px">레이블</div>
+      <div style="border:1.5px solid var(--red);border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;min-width:220px">
+        <span>2024.01.01</span><span style="color:var(--ink-5)">📅</span>
+      </div>
+      <div style="font-size:11px;color:var(--red);margin-top:4px">오류 메세지 출력</div>
+    </div>
+  </div>
+`);
+
+/* ── Card ── */
+P["comp-card"]=compTmpl("card","Card",
+  "다양한 정보 및 작업 내용과 동작을 모듈화된 블록 형태로 표시합니다.",
+  ["general/list","general/date","general/info","general/divide-single","general/divide-multi","general/grip","general/detail","general/input","general/rate","general/accordion","general/sum","account/list","account/price","account/accordion","data/highlight","data/4column","etc/input","summary/basic","summary/price","summary/highlight","summary/2column"],null,
+  `<ul>
+  <li><strong>general</strong> — 다목적 카드. 리스트·날짜·정보·입력·비율·아코디언 등 다양한 내용을 담습니다.</li>
+  <li><strong>account</strong> — 금융 계좌 정보(금융사명, 계좌번호, 잔액 등)를 표시.</li>
+  <li><strong>data</strong> — 데이터 강조·4열 표시를 위한 카드.</li>
+  <li><strong>summary</strong> — 월 납입금·연간 금액 등 가격 요약 카드.</li>
+  </ul>`
+)+demoBox("Card · general/list",`
+  <div style="border:1px solid var(--line);border-radius:14px;padding:18px;min-width:280px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+      <div>
+        <span style="font-size:11px;background:var(--green-soft);color:var(--green-d);padding:2px 8px;border-radius:6px;font-weight:700">라벨</span>
+        <div style="font-weight:700;font-size:15px;margin-top:6px">상품명</div>
+        <div style="font-size:12px;color:var(--ink-5);margin-top:2px">부가설명</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-4);border-top:1px solid var(--line);padding-top:10px;margin-top:10px">
+      <span>타이틀</span><span style="color:var(--ink);font-weight:600">데이터</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-4);margin-top:6px">
+      <span>타이틀</span><span style="color:var(--ink);font-weight:600">데이터</span>
+    </div>
+    <button style="width:100%;margin-top:14px;padding:10px;background:white;border:1px solid var(--line-2);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink-3)">버튼</button>
+  </div>
+`)+demoBox("Card · account/list",`
+  <div style="border:1px solid var(--line);border-radius:14px;padding:18px;min-width:280px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:12px">NH</div>
+      <div>
+        <div style="font-weight:700;font-size:14px">NH농협은행</div>
+        <div style="font-size:12px;color:var(--ink-5)">302-1234-5678-81</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-4)"><span>상품명</span><span style="color:var(--ink)">잔액 데이터</span></div>
+  </div>
+`);
+
+/* ── Check ── */
+P["comp-check"]=compTmpl("chk","Check",
+  "사용자가 여러 옵션 중 하나 이상을 선택하거나 내용을 확인하는 경우 사용합니다.",
+  ["box","basic","survey"],null,
+  `<ul>
+  <li><strong>box</strong> — 박스 형태 버튼 체크박스. 체크 항목을 버튼처럼 표시.</li>
+  <li><strong>basic</strong> — 일반 체크박스 형태. 선택·미선택·비활성 상태 지원.</li>
+  <li><strong>survey</strong> — 설문 형태. 정답/오답 피드백 표시 가능.</li>
+  </ul>`
+)+demoBox("Check · basic",`
+  <div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+    <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+      <span style="width:20px;height:20px;border-radius:5px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;flex:none"></span>체크
+    </label>
+    <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+      <span style="width:20px;height:20px;border-radius:5px;border:1.5px solid var(--green);background:var(--green);display:flex;align-items:center;justify-content:center;flex:none;color:white;font-size:12px;font-weight:700">✓</span>체크
+    </label>
+    <label style="display:flex;align-items:center;gap:10px;cursor:not-allowed;opacity:.4">
+      <span style="width:20px;height:20px;border-radius:5px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;flex:none"></span>체크
+    </label>
+  </div>
+`)+demoBox("Check · box",`
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button style="padding:8px 16px;border-radius:8px;border:1.5px solid var(--line-2);background:white;font-size:13px;cursor:pointer;color:var(--ink-3)">체크</button>
+    <button style="padding:8px 16px;border-radius:8px;border:1.5px solid var(--green);background:var(--green-soft);font-size:13px;cursor:pointer;color:var(--green-d);font-weight:700">체크</button>
+    <button style="padding:8px 16px;border-radius:8px;border:1.5px solid var(--line-2);background:var(--soft);font-size:13px;cursor:not-allowed;color:var(--ink-5)">체크</button>
+  </div>
+`);
+
+/* ── Chip ── */
+P["comp-chip"]=compTmpl("chp","Chip",
+  "사용자가 원하는 콘텐츠를 선택, 필터링 또는 조작할 수 있도록 제공합니다.",
+  ["basic","single","accordion"],null,
+  `<ul>
+  <li><strong>basic</strong> — 삭제 가능한 태그 형태 칩. X 버튼으로 개별 제거.</li>
+  <li><strong>single</strong> — 단일 선택 토글 칩. 선택 시 배경이 채워짐.</li>
+  <li><strong>accordion</strong> — 아코디언과 결합된 다단계 필터 칩.</li>
+  </ul>`
+)+demoBox("Chip · basic & single",`
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <span style="display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:var(--ink);color:white;font-size:13px;font-weight:600">버튼 <span style="font-size:11px;opacity:.7">✕</span></span>
+    <span style="padding:6px 14px;border-radius:999px;background:var(--soft-2);color:var(--ink-4);font-size:13px;cursor:pointer">메뉴</span>
+    <span style="padding:6px 14px;border-radius:999px;background:var(--ink);color:white;font-size:13px;font-weight:600;cursor:pointer">메뉴</span>
+    <span style="padding:6px 14px;border-radius:999px;background:var(--soft-2);color:var(--ink-4);font-size:13px;cursor:pointer">메뉴</span>
+  </div>
+`);
+
+/* ── Controls ── */
+P["comp-controls"]=compTmpl("ctrl","Controls",
+  "입력값을 조절하는 요소입니다. 숫자를 입력하거나 특정 수치를 단계별로 증가 또는 감소시킬 때 사용합니다.",
+  ["stepper","controller"],null,
+  `<ul>
+  <li><strong>stepper</strong> — − / + 버튼으로 수량을 1씩 증가·감소. 직접 입력 가능.</li>
+  <li><strong>controller</strong> — ‹ / › 화살표로 목록 내 항목을 앞뒤로 이동.</li>
+  </ul>`
+)+demoBox("Controls · stepper",`
+  <div style="display:flex;align-items:center;gap:0;border:1px solid var(--line-2);border-radius:10px;overflow:hidden">
+    <button style="width:40px;height:40px;background:white;border:none;cursor:pointer;font-size:18px;color:var(--ink-4)">−</button>
+    <span style="width:48px;text-align:center;font-size:16px;font-weight:700;border-left:1px solid var(--line-2);border-right:1px solid var(--line-2);height:40px;line-height:40px">0</span>
+    <button style="width:40px;height:40px;background:white;border:none;cursor:pointer;font-size:18px;color:var(--green)">+</button>
+  </div>
+`)+demoBox("Controls · controller",`
+  <div style="display:flex;align-items:center;gap:14px;font-size:14px">
+    <button style="width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);background:white;cursor:pointer;font-size:14px;color:var(--ink-4)">‹</button>
+    <span style="font-weight:600">1 / 5</span>
+    <button style="width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);background:white;cursor:pointer;font-size:14px;color:var(--ink-4)">›</button>
+  </div>
+`);
+
+/* ── Divider ── */
+P["comp-divider"]=compTmpl("dv","Divider",
+  "컨테이너 영역의 콘텐츠를 그룹화하여 명확하게 구분하는 역할을 합니다.",
+  ["content-8px","page-1px","list1-1px","list2-1px"],null,
+  `<ul>
+  <li><strong>content-8px</strong> — 컨텐츠 영역 사이 8px 높이의 회색 구분 영역.</li>
+  <li><strong>page-1px</strong> — 페이지 전체 너비의 1px 구분선.</li>
+  <li><strong>list1-1px / list2-1px</strong> — 리스트 항목 사이 1px 구분선. 형태에 따라 2가지 제공.</li>
+  </ul>`
+)+demoBox("Divider variants",`
+  <div style="width:100%;max-width:320px;display:flex;flex-direction:column;gap:16px">
+    <div><div style="font-size:11px;color:var(--ink-5);margin-bottom:6px">content-8px</div><div style="height:8px;background:var(--soft-2);border-radius:2px;width:100%"></div></div>
+    <div><div style="font-size:11px;color:var(--ink-5);margin-bottom:6px">page-1px</div><hr style="border:none;border-top:1px solid var(--line);margin:0"></div>
+    <div><div style="font-size:11px;color:var(--ink-5);margin-bottom:6px">list1-1px</div><hr style="border:none;border-top:1px solid var(--line-2);margin:0"></div>
+  </div>
+`);
+
+/* ── Empty ── */
+P["comp-empty"]=compTmpl("em","Empty",
+  "불러올 데이터가 없을 때 표시되는 항목입니다.",
+  ["result","page"],null,
+  `<ul>
+  <li><strong>result</strong> — 검색·조회 결과 없음. 컴포넌트 하단이나 콘텐츠 중간에 배치.</li>
+  <li><strong>page</strong> — 페이지 전체에 데이터가 없는 경우. 헤더·타이틀 하단에 배치.</li>
+  <li>직관적인 아이콘·일러스트로 데이터 없음을 시각적으로 전달합니다.</li>
+  </ul>`
+)+demoBox("Empty · result / page",`
+  <div style="display:flex;gap:24px;flex-wrap:wrap">
+    <div style="text-align:center;padding:24px;min-width:140px">
+      <div style="width:46px;height:46px;border-radius:12px;background:var(--soft);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--ink-5)">⊝</div>
+      <div style="font-size:13px;color:var(--ink-4)">조회 결과가 없습니다.</div>
+    </div>
+    <div style="text-align:center;padding:24px;min-width:140px">
+      <div style="width:56px;height:56px;border-radius:14px;background:var(--soft);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--ink-5)">⊙</div>
+      <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px">조회 결과가 없습니다.</div>
+      <div style="font-size:12px;color:var(--ink-5)">조건을 변경해 다시 검색해 주세요.</div>
+    </div>
+  </div>
+`);
+
+/* ── Filter ── */
+P["comp-filter"]=compTmpl("fl","Filter",
+  "사용자가 여러 조건을 설정하여 검색 결과를 보여줍니다.",
+  ["left","right"],null,
+  `<ul>
+  <li><strong>left</strong> — 정렬 기준·필터 아이콘이 왼쪽 정렬. 토글 스위치로 추천 상품 ON/OFF.</li>
+  <li><strong>right</strong> — 날짜 기간·정렬 기준이 오른쪽 정렬. 필터 아이콘 제공.</li>
+  </ul>`
+)+demoBox("Filter · left",`
+  <div style="display:flex;align-items:center;gap:12px;font-size:13px">
+    <span style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--ink-3)">
+      최신순 · 3개월
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+    </span>
+    <span style="display:flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;color:var(--ink-4)">
+      추천 상품
+      <span style="width:38px;height:22px;background:var(--soft-2);border-radius:999px;display:flex;align-items:center;padding:2px;cursor:pointer">
+        <span style="width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s"></span>
+      </span>
+    </span>
+  </div>
+`);
+
+/* ── Indicator ── */
+P["comp-indicator"]=compTmpl("ind","Indicator",
+  "콘텐츠 진행상태를 시각적으로 표시하여 현재 위치를 명확히 나타냅니다. 전체 콘텐츠 구조를 파악하고 직접 이동할 수 있도록 제공합니다.",
+  ["number","dot"],null,
+  `<ul>
+  <li><strong>number</strong> — 현재/전체 페이지를 숫자로 표시 (예: 1/5).</li>
+  <li><strong>dot</strong> — 점 형태로 진행 위치 표시. 활성 점은 더 크거나 색상으로 구분.</li>
+  </ul>`
+)+demoBox("Indicator · number / dot",`
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="background:var(--soft-2);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;color:var(--ink-3)">1/5</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <span style="width:20px;height:8px;border-radius:999px;background:var(--green);display:block"></span>
+      ${Array(7).fill('<span style="width:8px;height:8px;border-radius:50%;background:var(--line-2);display:block"></span>').join("")}
+    </div>
+  </div>
+`);
+
+/* ── Infobox ── */
+P["comp-infobox"]=compTmpl("ib","Infobox",
+  "부가적인 정보나 사용에 대한 주의사항 등을 전달하는 경우 사용합니다.",
+  ["infobox"],null,
+  `<ul>
+  <li>배경이 회색인 박스 형태로 타이틀과 내용을 포함합니다.</li>
+  <li>불릿 리스트를 포함하여 여러 주의사항을 나열할 수 있습니다.</li>
+  <li>accordion과 결합하여 접고 펼칠 수 있는 형태로도 사용 가능합니다.</li>
+  </ul>`
+)+demoBox("Infobox",`
+  <div style="background:var(--soft);border-radius:12px;padding:16px 18px;max-width:320px;font-size:13px">
+    <div style="font-weight:700;color:var(--ink);margin-bottom:8px">타이틀</div>
+    <ul style="list-style:none;padding:0;margin:0">
+      <li style="padding:3px 0 3px 14px;position:relative;color:var(--ink-4)"><span style="position:absolute;left:0;top:9px;width:4px;height:4px;background:var(--ink-5);border-radius:50%;display:block"></span>내용을 입력해 주세요.</li>
+      <li style="padding:3px 0 3px 14px;position:relative;color:var(--ink-4)"><span style="position:absolute;left:0;top:9px;width:4px;height:4px;background:var(--ink-5);border-radius:50%;display:block"></span>내용을 입력해 주세요.</li>
+    </ul>
+  </div>
+`);
+
+/* ── Input ── */
+P["comp-input"]=compTmpl("inp","Input",
+  "사용자가 텍스트, 숫자, 기호 등 데이터를 입력하고 수정하는 구성 요소로 사용합니다.",
+  ["box/basic","box/price","box/unit1","box/unit2","box/unit3","box/dollar","box/point","box/currency","box/inner","box/password","box/rrn1","box/rrn2","box/combination","box/code","line/basic","line/price","line/unit","line/rrn","line/combination","line/password"],
+  ["Inactive","Focus","Filled","Error","Success","Readonly","Disabled"],
+  `<ul>
+  <li><strong>box</strong> — 테두리 박스 형태 입력 필드.</li>
+  <li><strong>line</strong> — 하단 선만 있는 심플한 입력 필드.</li>
+  <li><strong>price</strong> — 금액 입력. 원화(원) 단위 표시.</li>
+  <li><strong>unit</strong> — 단위(%, 동 호 등) 포함 입력.</li>
+  <li><strong>dollar / currency</strong> — 외화 금액 입력. USD 등 통화 코드 표시.</li>
+  <li><strong>password</strong> — 비밀번호 마스킹 입력.</li>
+  <li><strong>rrn</strong> — 주민등록번호 앞 6자리 + 뒤 7자리 입력.</li>
+  <li><strong>combination</strong> — 휴대폰 번호 등 복합 입력.</li>
+  <li><strong>code</strong> — 인증번호 입력. 타이머 표시 가능.</li>
+  </ul>`
+)+demoBox("Input · box/basic states",`
+  <div style="display:flex;flex-direction:column;gap:12px;font-size:13px;width:100%;max-width:260px">
+    <div>
+      <div style="font-size:11px;color:var(--ink-5);margin-bottom:4px">레이블</div>
+      <div style="border:1.5px solid var(--line-2);border-radius:10px;padding:11px 14px;color:var(--ink-5)">플레이스홀더</div>
+      <div style="font-size:11px;color:var(--ink-5);margin-top:3px">Inactive</div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--ink-5);margin-bottom:4px">레이블</div>
+      <div style="border:1.5px solid var(--green);border-radius:10px;padding:11px 14px;display:flex;justify-content:space-between;color:var(--ink)">
+        입력된 텍스트 입니다
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+      </div>
+      <div style="font-size:11px;color:var(--ink-5);margin-top:3px">Focus</div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--ink-5);margin-bottom:4px">레이블</div>
+      <div style="border:1.5px solid var(--red);border-radius:10px;padding:11px 14px;color:var(--ink)">입력된 텍스트 입니다</div>
+      <div style="font-size:11px;color:var(--red);margin-top:3px">오류 메세지 출력 (Error)</div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--ink-5);margin-bottom:4px">레이블</div>
+      <div style="border:1.5px solid var(--line-2);border-radius:10px;padding:11px 14px;background:var(--soft);color:var(--ink-5)">입력된 텍스트 입니다</div>
+      <div style="font-size:11px;color:var(--ink-5);margin-top:3px">Disabled</div>
+    </div>
+  </div>
+`)+demoBox("Input · box/price",`
+  <div style="font-size:13px;width:100%;max-width:260px">
+    <div style="font-size:11px;color:var(--ink-5);margin-bottom:4px">레이블</div>
+    <div style="border:1.5px solid var(--green);border-radius:10px;padding:11px 14px;display:flex;justify-content:space-between;color:var(--ink)">
+      <span style="font-weight:700">50,000,000</span><span style="color:var(--ink-4)">원</span>
+    </div>
+    <div style="font-size:11px;color:var(--ink-5);margin-top:3px">오천만원</div>
+  </div>
+`);
+
+/* ── Label ── */
+P["comp-label"]=compTmpl("lbl","Label",
+  "특정 항목의 상태, 속성 또는 카테고리를 구분하거나 정보를 설명하거나 식별하기 위한 요소입니다.",
+  ["line/grade","line/color","fill","text-label"],null,
+  `<ul>
+  <li><strong>line/grade</strong> — 등급 표시용 테두리 라벨. 6가지 색상 변형.</li>
+  <li><strong>line/color</strong> — 다양한 색상의 테두리 라벨. 9가지 색상.</li>
+  <li><strong>fill</strong> — 배경색이 채워진 라벨. 초록·빨강·주황·파랑·회색.</li>
+  <li><strong>text-label</strong> — 배경 없이 텍스트만 표시되는 인라인 레이블.</li>
+  </ul>`
+)+demoBox("Label variants",`
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;border:1.5px solid var(--green);color:var(--green-d)">라벨</span>
+      <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;border:1.5px solid var(--blue);color:var(--blue)">라벨</span>
+      <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;border:1.5px solid var(--red);color:var(--red)">라벨</span>
+      <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;border:1.5px solid #F79009;color:#B54708">라벨</span>
+      <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;border:1.5px solid var(--line-2);color:var(--ink-5)">라벨</span>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--green);color:white">라벨</span>
+      <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--red);color:white">라벨</span>
+      <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:#F79009;color:white">라벨</span>
+      <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--blue);color:white">라벨</span>
+      <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--soft-2);color:var(--ink-4)">라벨</span>
+    </div>
+  </div>
+`);
+
+/* ── Link ── */
+P["comp-link"]=compTmpl("lnk","Link",
+  "카드 컴포넌트의 내에 존재하거나 주요 정보를 보조하는 역할을 수행하는 경우 적용합니다.",
+  ["vertical","horizontal","mix","none","category","divide","price"],null,
+  `<ul>
+  <li><strong>vertical</strong> — 아이콘 위·텍스트 아래 수직 배치.</li>
+  <li><strong>horizontal</strong> — 아이콘 왼쪽·텍스트 오른쪽 수평 배치.</li>
+  <li><strong>mix</strong> — 아이콘+텍스트+부가설명 혼합 배치.</li>
+  <li><strong>none</strong> — 텍스트만 있는 단순 링크.</li>
+  <li><strong>category</strong> — 카테고리 아이콘이 있는 링크.</li>
+  <li><strong>divide</strong> — 구분선으로 나뉜 링크 목록.</li>
+  <li><strong>price</strong> — 거래 내역처럼 날짜·이름·금액이 있는 링크.</li>
+  </ul>`
+)+demoBox("Link variants",`
+  <div style="display:flex;flex-direction:column;gap:0;width:100%;max-width:280px;border:1px solid var(--line);border-radius:12px;overflow:hidden">
+    <div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;border-bottom:1px solid var(--line);cursor:pointer">
+      <span>타이틀</span><span style="color:var(--ink-5)">›</span>
+    </div>
+    <div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;border-bottom:1px solid var(--line);cursor:pointer">
+      <div><div style="font-weight:600">타이틀</div><div style="font-size:12px;color:var(--ink-5)">부가설명</div></div><span style="color:var(--ink-5)">›</span>
+    </div>
+    <div style="padding:14px 16px;font-size:13px;cursor:pointer">
+      <div style="font-size:11px;color:var(--ink-5)">2024.01.01 01:01:01</div>
+      <div style="display:flex;justify-content:space-between;margin-top:2px"><span style="font-weight:600">김농협</span><span style="color:var(--red);font-weight:700">출금</span></div>
+      <div style="display:flex;justify-content:space-between;margin-top:2px"><span style="color:var(--ink-5)">부가설명</span><span style="font-weight:700">5,000,000원</span></div>
+    </div>
+  </div>
+`);
+
+/* ── List ── */
+P["comp-list"]=compTmpl("lst","List",
+  "그룹화된 항목이나 계층 구조를 수직 방향으로 정렬하여 사용자에게 정보를 간결하고 직관적으로 제공합니다.",
+  ["card-lg","card-sm","card-xs","page-sm","page-xs","line","account"],null,
+  `<ul>
+  <li><strong>card-lg / sm / xs</strong> — 카드 컴포넌트 내부의 목록. 크기에 따라 lg/sm/xs.</li>
+  <li><strong>page-sm / xs</strong> — 페이지 전체 너비 목록.</li>
+  <li><strong>line</strong> — 날짜 기간·타이틀·데이터를 포함한 줄 구분 목록.</li>
+  <li><strong>account</strong> — 금융사 로고·계좌번호·체크 아이콘을 포함한 계좌 선택 목록.</li>
+  </ul>`
+)+demoBox("List · line",`
+  <div style="width:100%;max-width:340px;font-size:13px">
+    ${[["2024.01.01 ~ 2025.01.01","타이틀","데이터"],["2024.01.01 ~ 2025.01.01","타이틀","데이터"]].map(r=>`
+    <div style="border-top:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:3px">
+      <div style="font-size:11px;color:var(--ink-5)">${r[0]}</div>
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-3)">${r[1]}</span><span style="font-weight:700;color:var(--ink)">${r[2]}</span></div>
+    </div>`).join("")}
+  </div>
+`);
+
+/* ── Load data ── */
+P["comp-loaddata"]=compTmpl("ld","Load data",
+  "적용된 입력 필드는 읽기 전용 상태로, 값은 표시되지만 편집할 수 없는 경우 구현합니다. 정보는 노출용으로 사용됩니다.",
+  ["basic","highlight"],null,
+  `<ul>
+  <li><strong>basic</strong> — 레이블·값을 한 줄로 표시. 오른쪽에 데이터 값 정렬.</li>
+  <li><strong>highlight</strong> — 값을 강조하여 표시. 부가설명 포함 가능.</li>
+  <li>입력 필드와 유사하게 보이지만 편집이 불가능합니다.</li>
+  </ul>`
+)+demoBox("Load data · basic / highlight",`
+  <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;width:100%;max-width:280px">
+    <div>
+      <div style="font-size:11px;color:var(--ink-5);margin-bottom:4px">레이블</div>
+      <div style="border:1.5px solid var(--line-2);border-radius:10px;padding:11px 14px;background:var(--soft);display:flex;justify-content:space-between">
+        <span style="color:var(--ink-5)">Label</span><span style="font-weight:700">Data</span>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--ink-5);margin-bottom:4px">레이블</div>
+      <div style="border:1.5px solid var(--line-2);border-radius:10px;padding:11px 14px;background:var(--soft);display:flex;justify-content:space-between;align-items:flex-start">
+        <div><div style="font-weight:700">Label</div><div style="font-size:11px;color:var(--ink-5)">부가설명</div></div>
+        <span style="font-weight:800;font-size:15px">Data</span>
+      </div>
+    </div>
+  </div>
+`);
+
+/* ── Navigation ── */
+P["comp-navigation"]=compTmpl("nav","Navigation",
+  "화면 상단 또는 하단에 위치하여 화면 제목, 이동 버튼, 작업 버튼, 메뉴 버튼 등 현재 화면과 관련된 정보를 표시하고 조작할 수 있는 요소입니다.",
+  ["top/main","top/basic","top/process","top/full-popup","top/partnership","top/tooltip","top/login","top/mydata","bottom/all-one"],null,
+  `<ul>
+  <li><strong>top/main</strong> — 홈 화면 상단. 사용자명·서비스 타이틀·아이콘 버튼.</li>
+  <li><strong>top/basic</strong> — 기본 상단 내비. 뒤로가기·타이틀·홈·메뉴 아이콘.</li>
+  <li><strong>top/process</strong> — 프로세스 진행 중 상단 내비. 뒤로가기·취소 버튼.</li>
+  <li><strong>top/full-popup</strong> — 전체 화면 팝업 상단 내비. X 버튼으로 닫기.</li>
+  <li><strong>top/partnership</strong> — 제휴 서비스. 뒤로가기·타이틀·닫기.</li>
+  <li><strong>bottom/all-one</strong> — 하단 탭 내비. 홈·상품몰·마이데이터·생활+ 4개 탭.</li>
+  </ul>`
+)+demoBox("Navigation · top/basic",`
+  <div style="width:100%;max-width:340px;border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;gap:16px;background:white">
+    <button style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--ink-4)">‹</button>
+    <span style="flex:1;text-align:center;font-weight:700;font-size:16px">서비스 타이틀</span>
+    <button style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--ink-4)">⌂</button>
+    <button style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--ink-4)">☰</button>
+  </div>
+`)+demoBox("Navigation · bottom/all-one",`
+  <div style="width:100%;max-width:340px;border-top:1px solid var(--line);display:flex;background:white;padding:8px 0 12px">
+    ${[["🏠","홈",true],["🛍","상품몰",false],["📊","마이데이터",false],["✨","생활+",false]].map(([icon,label,active])=>`
+    <button style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0">
+      <span style="font-size:22px">${icon}</span>
+      <span style="font-size:10px;font-weight:${active?700:500};color:${active?"var(--green-d)":"var(--ink-5)"}">${label}</span>
+    </button>`).join("")}
+  </div>
+`);
+
+/* ── Popover ── */
+P["comp-popover"]=compTmpl("pov","Popover",
+  "사용자가 특정 콘텐츠 요소와 상호작용하는 경우, 사용을 유도하기 위한 텍스트 기반 메시지입니다.",
+  ["popover"],null,
+  `<ul>
+  <li>트리거 요소 위에 작은 말풍선 형태로 표시됩니다.</li>
+  <li>X 버튼으로 닫기 기능을 제공합니다.</li>
+  <li>위치 — top, bottom, left, right 방향 지원.</li>
+  <li>배경색은 다크(#0B0C0E) 계열로 고대비를 유지합니다.</li>
+  </ul>`
+)+demoBox("Popover",`
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="position:relative">
+        <div style="background:#1a1a1a;color:white;border-radius:8px;padding:7px 12px 7px 12px;font-size:12px;display:flex;align-items:center;gap:8px;white-space:nowrap">
+          텍스트를 입력해 주세요
+          <button style="background:none;border:none;cursor:pointer;color:rgba(255,255,255,.6);font-size:13px">✕</button>
+        </div>
+        <div style="position:absolute;top:100%;left:20px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid #1a1a1a"></div>
+      </div>
+    </div>
+    <div style="position:relative;display:inline-block">
+      <div style="background:#1a1a1a;color:white;border-radius:8px;padding:7px 12px;font-size:12px;display:flex;align-items:center;gap:8px;white-space:nowrap">
+        텍스트를 입력해 주세요
+        <button style="background:none;border:none;cursor:pointer;color:rgba(255,255,255,.6);font-size:13px">✕</button>
+      </div>
+      <div style="position:absolute;bottom:100%;left:20px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:6px solid #1a1a1a"></div>
+    </div>
+  </div>
+`);
+
+/* ── Popup ── */
+P["comp-popup"]=compTmpl("pop","Popup",
+  "중요한 정보를 전달하거나 사용자에게 작업 결정을 요청하는 대화 상자입니다.",
+  ["basic","error-accordion","push","login"],null,
+  `<ul>
+  <li><strong>basic</strong> — 타이틀·내용·확인 버튼으로 구성된 기본 팝업.</li>
+  <li><strong>error-accordion</strong> — 오류 코드 목록을 아코디언으로 접고 펼칠 수 있는 팝업.</li>
+  <li><strong>push</strong> — 혜택 정보 PUSH 알림 동의를 유도하는 팝업. 닫기·동의 버튼 제공.</li>
+  <li><strong>login</strong> — 로그인 연장 안내 팝업. 카운트다운 타이머 포함.</li>
+  </ul>`
+)+demoBox("Popup · basic",`
+  <div style="border:1px solid var(--line);border-radius:16px;padding:24px;max-width:280px;text-align:center">
+    <div style="font-weight:700;font-size:16px;margin-bottom:10px">타이틀</div>
+    <p style="font-size:13px;color:var(--ink-4);margin-bottom:20px">내용을 입력해주세요.</p>
+    <button style="width:100%;padding:13px;background:var(--green);color:white;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer">확인</button>
+  </div>
+`)+demoBox("Popup · push",`
+  <div style="border:1px solid var(--line);border-radius:16px;padding:24px;max-width:280px">
+    <div style="font-weight:700;font-size:15px;margin-bottom:8px">혜택정보 PUSH 알림</div>
+    <p style="font-size:13px;color:var(--ink-4);margin-bottom:20px">이벤트, 새소식, 상품정보 등 다양한 혜택 정보를 Push알림으로 받아보세요.</p>
+    <div style="display:flex;gap:8px">
+      <button style="flex:1;padding:12px;background:var(--soft);color:var(--ink-4);border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer">닫기</button>
+      <button style="flex:2;padding:12px;background:var(--green);color:white;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer">동의하고 알림받기</button>
+    </div>
+  </div>
+`);
+
+/* ── Process ── */
+P["comp-process"]=compTmpl("proc","Process",
+  "현재 단계와 전체 진행 상황을 시각적으로 명확하게 표현합니다.",
+  ["progress","step/horizontal","step/vertical","step/text/lg","step/text/sm","step/icon/horizontal","step/icon/vertical"],null,
+  `<ul>
+  <li><strong>progress</strong> — 가로 진행 바. 현재 진행률을 시각화.</li>
+  <li><strong>step/horizontal</strong> — 숫자 원형 + 스텝명 수평 배치.</li>
+  <li><strong>step/vertical</strong> — 숫자 원형 + 타이틀 + 내용 수직 배치.</li>
+  <li><strong>step/text/lg</strong> — 완료·진행 중 텍스트 레이블 스텝.</li>
+  <li><strong>step/icon/horizontal</strong> — 아이콘 + 스텝명 + 부가설명 수평 배치.</li>
+  <li><strong>step/icon/vertical</strong> — 아이콘 + 타이틀 + 내용 수직 배치.</li>
+  </ul>`
+)+demoBox("Process · step/horizontal",`
+  <div style="display:flex;align-items:center;gap:0;width:100%;max-width:300px">
+    ${[1,2,3].map((n,i,arr)=>`
+    <div style="display:flex;align-items:center;${i<arr.length-1?"flex:1":""};flex-direction:column;gap:6px">
+      <div style="width:28px;height:28px;border-radius:50%;background:${i===1?"var(--green)":"var(--soft-2)"};border:2px solid ${i===1?"var(--green)":i<1?"var(--ink-5)":"var(--line-2)"};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:${i===1?"white":i<1?"var(--ink-5)":"var(--ink-5)"}">
+        ${i<1?"✓":n}
+      </div>
+      <div style="font-size:11px;color:${i===1?"var(--green-d)":"var(--ink-5)"};font-weight:${i===1?700:400}">스탭명</div>
+    </div>
+    ${i<arr.length-1?`<div style="flex:1;height:2px;background:${i<1?"var(--green)":"var(--line-2)"};margin-bottom:20px"></div>`:""}`).join("")}
+  </div>
+`)+demoBox("Process · progress",`
+  <div style="width:100%;max-width:300px">
+    <div style="height:6px;background:var(--soft-2);border-radius:999px;overflow:hidden">
+      <div style="width:40%;height:100%;background:var(--green);border-radius:999px"></div>
+    </div>
+  </div>
+`);
+
+/* ── Radio ── */
+P["comp-radio"]=compTmpl("rad","Radio",
+  "두 개 이상의 옵션 중에서 하나만 선택할 수 있도록 제공합니다.",
+  ["box/center","box/left","explain/none","explain/icon","basic","survey/ox","survey/icon","survey/text","survey/yn"],null,
+  `<ul>
+  <li><strong>box/center</strong> — 가운데 정렬 박스 버튼 형태.</li>
+  <li><strong>box/left</strong> — 왼쪽 정렬 박스 버튼 형태. 전체 너비 사용.</li>
+  <li><strong>explain/none</strong> — 타이틀 + 서브텍스트를 포함한 라디오.</li>
+  <li><strong>explain/icon</strong> — 아이콘 + 설명이 있는 라디오.</li>
+  <li><strong>basic</strong> — 일반 라디오 버튼.</li>
+  <li><strong>survey/ox</strong> — O/X 설문 형태.</li>
+  <li><strong>survey/yn</strong> — 예/아니요 설문 형태.</li>
+  </ul>`
+)+demoBox("Radio · basic",`
+  <div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+    ${["라디오","라디오","라디오"].map((l,i)=>`<label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+      <span style="width:20px;height:20px;border-radius:50%;border:1.5px solid ${i===1?"var(--green)":"var(--line-2)"};display:flex;align-items:center;justify-content:center;flex:none">
+        ${i===1?`<span style="width:11px;height:11px;border-radius:50%;background:var(--green);display:block"></span>`:""}
+      </span>${l}</label>`).join("")}
+  </div>
+`)+demoBox("Radio · survey/yn",`
+  <div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+    <div style="display:flex;gap:8px">
+      <button style="flex:1;padding:12px;border:1.5px solid var(--line-2);border-radius:10px;background:white;cursor:pointer;font-size:14px;color:var(--ink-3)">아니요</button>
+      <button style="flex:1;padding:12px;border:1.5px solid var(--green);border-radius:10px;background:var(--green-soft);cursor:pointer;font-size:14px;color:var(--green-d);font-weight:700">예</button>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button style="flex:1;padding:12px;border:1.5px solid var(--line-2);border-radius:10px;background:white;cursor:pointer;font-size:14px;color:var(--ink-3)">아니요</button>
+      <button style="flex:1;padding:12px;border:1.5px solid var(--red);border-radius:10px;background:#FDECEC;cursor:pointer;font-size:14px;color:var(--red);font-weight:700">예</button>
+    </div>
+  </div>
+`);
+
+/* ── Search ── */
+P["comp-search"]=compTmpl("sch","Search",
+  "사용자가 원하는 정보를 쉽게 검색할 수 있고, 키워드를 통해 신속하게 원하는 정보를 찾도록 합니다.",
+  ["search","search-filter"],
+  ["Inactive","Focus","Filled","Error"],
+  `<ul>
+  <li><strong>search</strong> — 레이블 + 검색 입력 필드 + 검색 아이콘.</li>
+  <li><strong>search-filter</strong> — 검색 필드 + 검색 아이콘 + 필터 아이콘 조합.</li>
+  <li>Focus 상태에서 X(초기화) 버튼이 함께 표시됩니다.</li>
+  </ul>`
+)+demoBox("Search · search / search-filter",`
+  <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;width:100%;max-width:280px">
+    <div>
+      <div style="font-size:11px;color:var(--ink-5);margin-bottom:4px">레이블</div>
+      <div style="border:1.5px solid var(--line-2);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:8px;color:var(--ink-5)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        검색어 입력
+      </div>
+    </div>
+    <div style="border:1.5px solid var(--green);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:8px;">
+      <span style="font-size:13px;flex:1;color:var(--ink)">검색어 입력</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+    </div>
+  </div>
+`);
+
+/* ── Select ── */
+P["comp-select"]=compTmpl("sel","Select",
+  "여러 개의 선택 항목 중 하나의 옵션을 선택하는 경우 사용합니다.",
+  ["basic","2row","bank","account","currency","icon","price","list","admin"],
+  ["Inactive","Focus","Filled","Error","Readonly","Disabled"],
+  `<ul>
+  <li><strong>basic</strong> — 기본 드롭다운 선택 필드.</li>
+  <li><strong>2row</strong> — 선택 값 + 부가설명 2줄 표시.</li>
+  <li><strong>bank</strong> — 금융기관 로고+이름 선택.</li>
+  <li><strong>account</strong> — 계좌 선택 (금융사명 + 계좌번호).</li>
+  <li><strong>currency</strong> — 통화 코드(USD 등) 선택.</li>
+  <li><strong>icon</strong> — 아이콘이 포함된 선택 필드.</li>
+  <li><strong>price</strong> — 계좌 + 잔액 표시 선택 필드.</li>
+  <li><strong>admin</strong> — 계좌 + 금액 + 더보기 메뉴 포함 선택 필드.</li>
+  </ul>`
+)+demoBox("Select · basic / bank",`
+  <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;width:100%;max-width:260px">
+    <div>
+      <div style="font-size:11px;color:var(--ink-5);margin-bottom:4px">레이블</div>
+      <div style="border:1.5px solid var(--line-2);border-radius:10px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer">
+        <span style="color:var(--ink-5)">선택</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--ink-5);margin-bottom:4px">레이블</div>
+      <div style="border:1.5px solid var(--green);border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:10px;cursor:pointer">
+        <div style="width:24px;height:24px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:white;font-size:10px;font-weight:800">NH</div>
+        <span style="flex:1;color:var(--ink);font-weight:600">NH농협은행</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+      </div>
+    </div>
+  </div>
+`);
+
+/* ── Statusbar ── */
+P["comp-statusbar"]=compTmpl("sb","Statusbar",
+  "디바이스 상단에 위치하는 시스템 상태 표시줄입니다.",
+  ["statusbar/aos","statusbar/ios"],null,
+  `<ul>
+  <li><strong>statusbar/aos</strong> — Android 상태 표시줄. 시간 왼쪽, 신호·Wi-Fi·배터리 오른쪽.</li>
+  <li><strong>statusbar/ios</strong> — iOS 상태 표시줄. 시간 왼쪽(노치/Dynamic Island 고려), 우측 아이콘.</li>
+  <li>라이트 모드(밝은 배경)와 다크 모드(어두운 배경) 두 가지를 제공합니다.</li>
+  </ul>`
+)+demoBox("Statusbar · AOS / iOS",`
+  <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:320px">
+    <div style="background:white;border:1px solid var(--line);border-radius:8px;padding:6px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700">
+      <span>12:30</span><span>▌▌ ⌁ ▮</span>
+    </div>
+    <div style="background:#111;border-radius:8px;padding:6px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:white">
+      <span>12:30</span><span>▌▌ ⌁ ▮</span>
+    </div>
+    <div style="background:white;border:1px solid var(--line);border-radius:8px;padding:6px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700">
+      <span>9:41</span><span>▌▌ ⌁ ▮</span>
+    </div>
+  </div>
+`);
+
+/* ── Switch ── */
+P["comp-switch"]=compTmpl("sw","Switch",
+  "두 가지 항목을 활성화 또는 비활성화 상태 간에 즉시 전환하는 역할입니다.",
+  ["basic","big-font"],null,
+  `<ul>
+  <li><strong>basic</strong> — 일반 토글 스위치. Off(회색)/On(초록) 상태.</li>
+  <li><strong>big-font</strong> — 큰글 기능 전환용 스위치. 텍스트 레이블 포함.</li>
+  <li>3가지 크기 지원: 기본(lg)/중간(md)/소형(sm).</li>
+  </ul>`
+)+demoBox("Switch · basic",`
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="font-size:14px;color:var(--ink-3)">OFF</span>
+      <div style="width:52px;height:30px;background:var(--soft-2);border-radius:999px;display:flex;align-items:center;padding:3px;cursor:pointer">
+        <div style="width:24px;height:24px;border-radius:50%;background:white;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s"></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="font-size:14px;color:var(--ink-3)">ON</span>
+      <div style="width:52px;height:30px;background:var(--green);border-radius:999px;display:flex;align-items:center;padding:3px;justify-content:flex-end;cursor:pointer">
+        <div style="width:24px;height:24px;border-radius:50%;background:white;box-shadow:0 1px 3px rgba(0,0,0,.25)"></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="font-size:14px;color:var(--ink-5)">비활성</span>
+      <div style="width:52px;height:30px;background:var(--soft-2);border-radius:999px;display:flex;align-items:center;padding:3px;cursor:not-allowed;opacity:.4">
+        <div style="width:24px;height:24px;border-radius:50%;background:white;box-shadow:0 1px 3px rgba(0,0,0,.25)"></div>
+      </div>
+    </div>
+  </div>
+`);
+
+/* ── Tab ── */
+P["comp-tab"]=compTmpl("tab","Tab",
+  "동일 계층의 여러 정보를 화면 전환 없이 효율적으로 탐색할 수 있도록 구성합니다.",
+  ["line","chip","bar"],null,
+  `<ul>
+  <li><strong>line</strong> — 하단 선으로 활성 탭 강조. 검정색 굵은 밑줄.</li>
+  <li><strong>chip</strong> — 칩 형태 탭. 활성 시 검정 배경·흰 텍스트.</li>
+  <li><strong>bar</strong> — 둥근 박스 형태 탭. 활성 시 흰 배경·그림자 효과.</li>
+  <li>메뉴 개수에 따라 2~7개까지 지원합니다.</li>
+  </ul>`
+)+demoBox("Tab · line / chip / bar",`
+  <div style="display:flex;flex-direction:column;gap:20px;width:100%;max-width:300px">
+    <div style="display:flex;border-bottom:2px solid var(--line)">
+      <button style="padding:10px 20px;border:none;background:none;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);border-bottom:2px solid var(--ink);margin-bottom:-2px">메뉴</button>
+      <button style="padding:10px 20px;border:none;background:none;cursor:pointer;font-size:14px;color:var(--ink-5)">메뉴</button>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button style="padding:7px 16px;border-radius:999px;background:var(--ink);color:white;border:none;font-size:13px;font-weight:700;cursor:pointer">메뉴</button>
+      <button style="padding:7px 16px;border-radius:999px;background:var(--soft-2);color:var(--ink-4);border:none;font-size:13px;cursor:pointer">메뉴</button>
+      <button style="padding:7px 16px;border-radius:999px;background:var(--soft-2);color:var(--ink-4);border:none;font-size:13px;cursor:pointer">메뉴</button>
+    </div>
+    <div style="display:flex;background:var(--soft-2);border-radius:10px;padding:3px;gap:3px">
+      <button style="flex:1;padding:8px;border-radius:8px;background:white;border:none;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.1)">메뉴</button>
+      <button style="flex:1;padding:8px;border-radius:8px;background:transparent;border:none;font-size:13px;color:var(--ink-5);cursor:pointer">메뉴</button>
+    </div>
+  </div>
+`);
+
+/* ── Table ── */
+P["comp-table"]=compTmpl("tbl","Table",
+  "정보를 행과 열로 구조화하여 대량의 정보를 효율적으로 정렬하고 보여줍니다.",
+  ["table"],null,
+  `<ul>
+  <li>헤더 행(회색 배경)과 데이터 행으로 구분됩니다.</li>
+  <li>셀 내 1depth/2depth 들여쓰기 텍스트를 지원합니다.</li>
+  <li>모바일에서는 스크롤 가능한 가로 스크롤을 지원합니다.</li>
+  </ul>`
+)+demoBox("Table",`
+  <div style="width:100%;max-width:360px;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px">
+    <table style="width:100%;border-collapse:collapse">
+      <thead><tr>
+        <th style="background:var(--soft);padding:10px 14px;text-align:left;font-weight:700;color:var(--ink-2);border-bottom:1px solid var(--line)">구분</th>
+        <th style="background:var(--soft);padding:10px 14px;text-align:left;font-weight:700;color:var(--ink-2);border-bottom:1px solid var(--line)">구분</th>
+        <th style="background:var(--soft);padding:10px 14px;text-align:left;font-weight:700;color:var(--ink-2);border-bottom:1px solid var(--line)">구분</th>
+      </tr></thead>
+      <tbody>
+        <tr><td style="padding:10px 14px;border-top:1px solid var(--line);color:var(--ink)">항목1</td><td style="padding:10px 14px;border-top:1px solid var(--line);color:var(--ink-3)">데이터</td><td style="padding:10px 14px;border-top:1px solid var(--line);color:var(--ink-3)">데이터</td></tr>
+        <tr><td style="padding:10px 14px;border-top:1px solid var(--line);color:var(--ink)">항목2</td><td style="padding:10px 14px;border-top:1px solid var(--line);color:var(--ink-3)">데이터</td><td style="padding:10px 14px;border-top:1px solid var(--line);color:var(--ink-3)">데이터</td></tr>
+      </tbody>
+    </table>
+  </div>
+`);
+
+/* ── Terms ── */
+P["comp-terms"]=compTmpl("trm","Terms",
+  "박스형 기본 스타일로 콘텐츠를 구분하고, 사용자가 쉽게 인식하고 탐색할 수 있도록 돕습니다.",
+  ["table"],null,
+  `<ul>
+  <li>전체 동의와 개별 약관 동의로 구성됩니다.</li>
+  <li>전체 동의 체크 시 하위 모든 약관이 자동으로 체크됩니다.</li>
+  <li>각 약관명 오른쪽 › 아이콘으로 약관 상세를 확인할 수 있습니다.</li>
+  <li>[필수] / [선택] 태그로 필수·선택 항목을 구분합니다.</li>
+  </ul>`
+)+demoBox("Terms",`
+  <div style="width:100%;max-width:320px;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px">
+    <div style="padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);background:var(--green-soft)">
+      <span style="width:20px;height:20px;border-radius:5px;background:var(--green);display:flex;align-items:center;justify-content:center;color:white;font-size:11px;flex:none">✓</span>
+      <span style="font-weight:700;color:var(--green-d);flex:1">[필수] 전체 동의</span>
+      <span style="color:var(--ink-5)">›</span>
+    </div>
+    ${["약관명을 입력해 주세요","약관명을 입력해 주세요","약관명을 입력해 주세요"].map(t=>`
+    <div style="padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)">
+      <span style="width:18px;height:18px;border-radius:4px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;flex:none"></span>
+      <span style="flex:1;color:var(--ink-3)">${t}</span>
+      <span style="color:var(--ink-5)">›</span>
+    </div>`).join("")}
+  </div>
+`);
+
+/* ── Textarea ── */
+P["comp-textarea"]=compTmpl("ta","Text area",
+  "2줄 이상의 텍스트 입력이 필요한 경우 사용하는 입력 구성 요소입니다.",
+  ["search"],
+  ["Inactive","Focus","Filled","Error"],
+  `<ul>
+  <li>하단에 입력 글자 수 카운터(0/50)를 표시합니다.</li>
+  <li>최소 높이는 콘텐츠에 따라 자동 확장됩니다.</li>
+  <li>Focus 상태에서 초기화 버튼이 우측 상단에 표시됩니다.</li>
+  </ul>`
+)+demoBox("Text area states",`
+  <div style="display:flex;flex-direction:column;gap:12px;font-size:13px;width:100%;max-width:280px">
+    <div>
+      <div style="font-size:11px;color:var(--ink-5);margin-bottom:4px">레이블</div>
+      <textarea style="width:100%;border:1.5px solid var(--line-2);border-radius:10px;padding:11px 14px;font-size:13px;min-height:80px;resize:none;outline:none;color:var(--ink-5);font-family:inherit" placeholder="내용을 입력하세요"></textarea>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-5)"><span>안내 문구 입력</span><span>0 / 50</span></div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--ink-5);margin-bottom:4px">레이블</div>
+      <textarea style="width:100%;border:1.5px solid var(--green);border-radius:10px;padding:11px 14px;font-size:13px;min-height:80px;resize:none;outline:none;font-family:inherit">입력된 텍스트 입니다</textarea>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-5)"><span>안내 문구 입력</span><span>11 / 50</span></div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--ink-5);margin-bottom:4px">레이블</div>
+      <textarea style="width:100%;border:1.5px solid var(--red);border-radius:10px;padding:11px 14px;font-size:13px;min-height:80px;resize:none;outline:none;font-family:inherit">입력된 텍스트 입니다</textarea>
+      <div style="display:flex;justify-content:space-between;font-size:11px"><span style="color:var(--red)">오류 메세지 출력</span><span style="color:var(--ink-5)">11 / 50</span></div>
+    </div>
+  </div>
+`);
+
+/* ── Toast ── */
+P["comp-toast"]=compTmpl("tst","Toast",
+  "사용자 작업의 결과나 상태, 정보에 대해 즉각적이고 간결한 피드백을 제공합니다.",
+  ["toast"],null,
+  `<ul>
+  <li>화면 하단 중앙에 잠깐 표시된 후 자동으로 사라집니다.</li>
+  <li>배경색은 다크(#0B0C0E) 계열로 콘텐츠 위에 오버레이됩니다.</li>
+  <li>텍스트와 함께 액션 버튼(예: 실행취소)을 선택적으로 포함할 수 있습니다.</li>
+  <li>일반적으로 2~4초 후 자동으로 사라집니다.</li>
+  </ul>`
+)+demoBox("Toast",`
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="background:#1a1a1a;color:white;border-radius:999px;padding:10px 20px;font-size:13px;display:flex;align-items:center;gap:12px;max-width:320px">
+      텍스트를 입력해 주세요.
+      <button style="background:none;border:none;cursor:pointer;color:var(--green);font-size:12px;font-weight:700;white-space:nowrap">실행취소</button>
+    </div>
+    <div style="background:#1a1a1a;color:white;border-radius:12px;padding:12px 20px;font-size:13px;max-width:320px">
+      작업이 완료되었습니다.
+    </div>
+  </div>
+`);
+
+/* ── Tooltip ── */
+P["comp-tooltip"]=compTmpl("tt","Tooltip",
+  "특정 콘텐츠 요소를 선택하면 노출되고, 닫기 기능의 [X] 아이콘 버튼을 함께 제공해야 합니다. 트리거 요소 가까이에 위치하여 사용자의 작업을 돕도록 설계합니다.",
+  ["tooltip"],null,
+  `<ul>
+  <li>흰 배경 카드 형태로 표시됩니다 (Popover와 달리 배경이 밝음).</li>
+  <li>타이틀·서브타이틀·설명 텍스트·불릿 리스트를 포함할 수 있습니다.</li>
+  <li>우측 상단에 X 버튼을 반드시 제공해야 합니다.</li>
+  <li>트리거 요소(주로 ⓘ 아이콘) 근처에 배치합니다.</li>
+  </ul>`
+)+demoBox("Tooltip",`
+  <div style="border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-width:280px;box-shadow:0 4px 16px rgba(0,0,0,.08)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+      <div>
+        <div style="font-weight:700;font-size:14px">타이틀</div>
+        <div style="font-size:12px;color:var(--ink-4);margin-top:2px">서브 타이틀</div>
+      </div>
+      <button style="background:none;border:none;cursor:pointer;font-size:16px;color:var(--ink-5);line-height:1">✕</button>
+    </div>
+    <p style="font-size:12px;color:var(--ink-4);margin-bottom:8px">서브 텍스트를 내용을 입력해 주세요.</p>
+    <ul style="list-style:none;padding:0;margin:0">
+      <li style="font-size:12px;color:var(--ink-4);padding:2px 0 2px 12px;position:relative"><span style="position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--ink-5);border-radius:50%;display:block"></span>리스트 내용을 입력해 주세요.</li>
+      <li style="font-size:12px;color:var(--ink-4);padding:2px 0 2px 12px;position:relative"><span style="position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--ink-5);border-radius:50%;display:block"></span>리스트 내용을 입력해 주세요.</li>
+    </ul>
+    <div style="font-size:12px;color:var(--ink-4);margin-top:8px">내용을 입력해 주세요.</div>
+  </div>
+`);
+
+/* ============ RENDER NAV ============ */
+function buildNav(){
+  const nav=document.getElementById("nav");
+  nav.innerHTML=NAV.map((g,gi)=>{
+    const items=g.items.map(it=>{
+      if(it.sub) return `<div class="nav-sub">${it.sub}</div>`;
+      return `<button class="nav-link" data-go="${it.id}" data-id="${it.id}">${it.t}${it.soon?'<span class="soon">soon</span>':''}</button>`;
+    }).join("");
+    return `<div class="nav-group" data-g="${gi}">
+      <button class="nav-top"><span class="idx">${g.idx}</span><span class="label">${g.label}</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="nav-items">${items}</div></div>`;
+  }).join("");
+  nav.querySelectorAll(".nav-top").forEach(b=>b.addEventListener("click",()=>{
+    b.parentElement.classList.toggle("open");
+  }));
+}
+
+/* ============ ROUTING ============ */
+function go(id){
+  if(!P[id]) id="home";
+  const c=document.getElementById("content");
+  // render
+  let page=document.getElementById("pg-"+id);
+  c.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));
+  if(!page){
+    page=document.createElement("article");
+    page.className="page";page.id="pg-"+id;page.innerHTML=P[id];
+    c.appendChild(page);
+  }
+  requestAnimationFrame(()=>page.classList.add("show"));
+  // active nav
+  document.querySelectorAll(".nav-link").forEach(l=>l.classList.toggle("active",l.dataset.id===id));
+  // open parent group
+  NAV.forEach((g,gi)=>{
+    if(g.items.some(it=>it.id===id)) document.querySelector(`.nav-group[data-g="${gi}"]`)?.classList.add("open");
+  });
+  buildTOC(page);
+  document.body.classList.remove("nav-open");
+  window.scrollTo({top:0,behavior:"instant"in window?"instant":"auto"});
+}
+
+/* ============ TOC ============ */
+function buildTOC(page){
+  const toc=document.getElementById("toc");
+  const hs=[...page.querySelectorAll("h2")];
+  if(hs.length<2){toc.parentElement.style.visibility="hidden";return;}
+  toc.parentElement.style.visibility="visible";
+  hs.forEach((h,i)=>{if(!h.id)h.id="h2-"+i;});
+  toc.innerHTML=hs.map(h=>`<button class="toc-link" data-h="${h.id}">${h.textContent}</button>`).join("");
+  toc.querySelectorAll(".toc-link").forEach(a=>a.addEventListener("click",e=>{
+    document.getElementById(a.dataset.h)?.scrollIntoView({behavior:"smooth",block:"start"});
+  }));
+  setupSpy(hs);
+}
+let spyObs;
+function setupSpy(hs){
+  if(spyObs)spyObs.disconnect();
+  spyObs=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){
+      document.querySelectorAll("#toc .toc-link").forEach(a=>a.classList.toggle("active",a.dataset.h===e.target.id));
+    }});
+  },{rootMargin:"-80px 0px -70% 0px"});
+  hs.forEach(h=>spyObs.observe(h));
+}
+
+/* ============ EVENTS ============ */
+const isDeployed=location.protocol==="https:"&&location.hostname!=="www.claudeusercontent.com"&&location.hostname!=="";
+function navigate(id){
+  if(isDeployed){try{history.pushState({id},"","?p="+id);}catch(e){}}
+  go(id);
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");
+  if(g){ navigate(g.dataset.go); }
+});
+if(isDeployed){
+  window.addEventListener("popstate",e=>{
+    go(e.state?.id||new URLSearchParams(location.search).get("p")||"home");
+  });
+}
+document.getElementById("menuBtn").addEventListener("click",()=>document.body.classList.toggle("nav-open"));
+
+/* nav search filter */
+document.getElementById("navSearch").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase();
+  document.querySelectorAll(".nav-group").forEach(grp=>{
+    let any=false;
+    grp.querySelectorAll(".nav-link").forEach(l=>{
+      const hit=l.textContent.toLowerCase().includes(q);
+      l.style.display=hit||!q?"block":"none";
+      if(hit)any=true;
+    });
+    if(q){grp.classList.toggle("open",any);grp.style.display=any?"block":"none";}
+    else grp.style.display="block";
+  });
+});
+
+/* init */
+buildNav();
+const _initId=isDeployed?(new URLSearchParams(location.search).get("p")||"home"):"home";
+go(_initId);
+</script>
+</body>
+</html>
